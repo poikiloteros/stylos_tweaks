@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" class="t-green">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Stylos — web design studio, Oxford</title>
+<meta name="description" content="Stylos is a one-person web design studio in Oxford. Websites, research platforms, digital exhibitions and portfolios for research, heritage and creative practice.">
+<meta name="theme-color" content="#092c2a">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Arkadiy Avdokhin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://res.cloudinary.com; media-src 'self' https://res.cloudinary.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-src 'none'; upgrade-insecure-requests">
+<link rel="canonical" href="https://www.stylos.uk/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Stylos">
+<meta property="og:title" content="Stylos — web design studio, Oxford">
+<meta property="og:description" content="Stylos is a one-person web design studio in Oxford. Websites, research platforms, digital exhibitions and portfolios for research, heritage and creative practice.">
+<meta property="og:url" content="https://www.stylos.uk/">
+<meta property="og:image" content="https://www.stylos.uk/assets/images/projects/aphrodisias-3d-epigraphy.png">
+<meta property="og:image:alt" content="Aphrodisias 3D Epigraphy interface study">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stylos — web design studio, Oxford">
+<meta name="twitter:description" content="Websites, research platforms, digital exhibitions and portfolios for research, heritage and creative practice.">
+<meta name="twitter:image" content="https://www.stylos.uk/assets/images/projects/aphrodisias-3d-epigraphy.png">
+
+<script type="application/ld+json" id="ldjson">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "#stylos",
+  "name": "Stylos",
+  "description": "Stylos is a one-person web design studio in Oxford. Websites, research platforms, digital exhibitions and portfolios for research, heritage and creative practice.",
+  "areaServed": "GB",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Beaumont Street",
+    "addressLocality": "Oxford",
+    "postalCode": "OX1 2LZ",
+    "addressCountry": "GB"
+  },
+  "email": "studio@stylos.uk",
+  "founder": {
+    "@type": "Person",
+    "name": "Arkadiy Avdokhin",
+    "jobTitle": "Classicist and archaeologist",
+    "affiliation": [
+      { "@type": "Organization", "name": "University of Oxford" },
+      { "@type": "Organization", "name": "Wolfson College, Oxford" }
+    ]
+  },
+  "knowsAbout": [
+    "Web design",
+    "Research platforms",
+    "Digital exhibitions",
+    "Digital humanities",
+    "Cultural heritage",
+    "3D visualisation and photogrammetry"
+  ]
+}
+</script>
+<link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link rel="preload" as="image" href="https://res.cloudinary.com/dp3g7dyx9/image/upload/v1785523034/stylus_clean_uoiaor.png" fetchpriority="high">
+<link rel="preload" as="image" href="https://res.cloudinary.com/dp3g7dyx9/image/upload/v1785702960/tablet_new_clean_Small_gwi7uj.png" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,100..900&amp;family=EB+Garamond:ital,wght@0,400..600;1,400..500&amp;family=Azeret+Mono:wght@400..600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/styles.css">
+
+<script src="./js/theme-init.js"></script>
+</head>
+<body>
+<script src="./js/copy-ready.js"></script>
+
+<script type="module" src="./js/firebase.js"></script>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<canvas id="tab" aria-hidden="true"></canvas>
+
+<div class="backplate" id="backplate" aria-hidden="true">
+  <img id="backImg" alt="" decoding="async" src="https://res.cloudinary.com/dp3g7dyx9/image/upload/v1785702960/tablet_new_clean_Small_gwi7uj.png">
+</div>
+
+<div class="invert" aria-hidden="true"></div>
+<div class="mosaic" id="mosaic" aria-hidden="true"><canvas></canvas></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading Stylos">
+  <div class="stage" aria-hidden="true">
+
+    <img class="plate plate-halo" id="plateHalo" alt="" aria-hidden="true" decoding="async"
+         src="https://res.cloudinary.com/dp3g7dyx9/image/upload/v1785702960/tablet_new_clean_Small_gwi7uj.png">
+    <img class="plate plate-cod" id="plateCod" alt="" decoding="async" fetchpriority="high"
+         src="https://res.cloudinary.com/dp3g7dyx9/image/upload/v1785702960/tablet_new_clean_Small_gwi7uj.png">
+    <img class="plate plate-sty" id="plateSty" alt="" decoding="async" fetchpriority="high"
+         src="https://res.cloudinary.com/dp3g7dyx9/image/upload/v1785523034/stylus_clean_uoiaor.png">
+  </div>
+  <div class="wordmark-i" aria-hidden="true">
+    <span style="--letter:0">S</span><span style="--letter:1">T</span><span style="--letter:2">Y</span><span style="--letter:3">L</span><span style="--letter:4">O</span><span style="--letter:5">S</span>
+  </div>
+</div>
+
+<div class="handoff" id="handoff" aria-hidden="true">
+  <img id="handoffImg" alt="" src="https://res.cloudinary.com/dp3g7dyx9/image/upload/v1785702960/tablet_new_clean_Small_gwi7uj.png">
+</div>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a href="#top" class="wordmark">Stylos</a>
+
+  <div class="nav-pill">
+    <a class="nav-link" href="#studio" data-nav="studio"><span data-copy="site.header.studio"></span></a>
+    <a class="nav-link" href="#scope" data-nav="scope"><span data-copy="site.header.scope"></span></a>
+    <a class="nav-link" href="#projects" data-nav="projects"><span data-copy="site.header.projects"></span></a>
+    <a class="nav-link" href="#about" data-nav="about"><span data-copy="site.header.about"></span></a>
+    <a class="nav-link" href="#commission" data-nav="commission"><span data-copy="site.header.commission"></span></a>
+    <a class="nav-link" href="#contact" data-nav="contact"><span data-copy="site.header.contact"></span></a>
+  </div>
+
+  <div class="ink" id="ink">
+
+    <button class="ink-btn" id="inkBtn" type="button"
+            aria-expanded="false" aria-haspopup="true" aria-controls="inkMenu">
+      <span class="ink-btn-lab"><span class="ink-btn-key" aria-hidden="true">Ink</span><span class="ink-btn-now" id="inkNow">Green</span></span>
+      <svg class="ink-caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1.5 5 5 9 1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="ink-menu" id="inkMenu" role="menu" aria-label="Ink" hidden>
+      <button class="ink-opt" type="button" role="menuitemradio" aria-checked="false" data-theme="blue">
+        <span class="ink-chip sw-blue" aria-hidden="true"></span>
+        <span class="ink-opt-t"><b>Blue</b><i>deep navy ground</i></span>
+      </button>
+      <button class="ink-opt" type="button" role="menuitemradio" aria-checked="true" data-theme="green">
+        <span class="ink-chip sw-green" aria-hidden="true"></span>
+        <span class="ink-opt-t"><b>Green</b><i>bottle green ground</i></span>
+      </button>
+      <button class="ink-opt" type="button" role="menuitemradio" aria-checked="false" data-theme="wax">
+        <span class="ink-chip sw-wax" aria-hidden="true"></span>
+        <span class="ink-opt-t"><b>Wax</b><i>pale ground, for daylight</i></span>
+      </button>
+    </div>
+  </div>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="sheet-in">
+
+    <nav class="sheet-nav" aria-label="Sections">
+      <a href="#studio" data-nav="studio"><span class="i" aria-hidden="true"></span><span data-copy="site.header.studio"></span></a>
+      <a href="#scope" data-nav="scope"><span class="i" aria-hidden="true"></span><span data-copy="site.header.scope"></span></a>
+      <a href="#projects" data-nav="projects"><span class="i" aria-hidden="true"></span><span data-copy="site.header.projects"></span></a>
+      <a href="#about" data-nav="about"><span class="i" aria-hidden="true"></span><span data-copy="site.header.about"></span></a>
+      <a href="#commission" data-nav="commission"><span class="i" aria-hidden="true"></span><span data-copy="site.header.commission"></span></a>
+      <a href="#contact" data-nav="contact"><span class="i" aria-hidden="true"></span><span data-copy="site.header.contact"></span></a>
+    </nav>
+    <div class="sheet-foot">
+
+      <div class="ink-seg sheet-seg" role="radiogroup" aria-label="Ink">
+        <span class="ink-seg-lab" aria-hidden="true">Ink</span>
+        <div class="ink-seg-row">
+          <button class="ink-seg-b" type="button" role="radio" aria-checked="false" data-theme="blue"><span class="ink-chip sw-blue" aria-hidden="true"></span><span>Blue</span></button>
+          <button class="ink-seg-b" type="button" role="radio" aria-checked="true" data-theme="green"><span class="ink-chip sw-green" aria-hidden="true"></span><span>Green</span></button>
+          <button class="ink-seg-b" type="button" role="radio" aria-checked="false" data-theme="wax"><span class="ink-chip sw-wax" aria-hidden="true"></span><span>Wax</span></button>
+        </div>
+      </div>
+      <a class="sheet-mail" href="#" data-copy="site.contact.email" data-copy-mail></a>
+    </div>
+    <button class="sheet-close" id="sheetClose" type="button">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M5 5l14 14M19 5L5 19" stroke-linecap="round"/>
+      </svg>
+      <span>Close</span>
+    </button>
+  </div>
+</div>
+
+<div class="hand" id="hand" aria-hidden="true">
+  <svg id="handDial" viewBox="0 0 1000 1000" preserveAspectRatio="none" focusable="false"></svg>
+</div>
+
+<main id="main" class="deck">
+
+<section class="screen overture" id="top" data-room="0" data-nav="" data-fig>
+  <div class="inner">
+    <span class="o-mark" id="oMark">Stylos</span>
+    <span class="o-sub mono rv" style="--d:900ms">Web design studio &middot; Oxford &mdash; for research, heritage and creative practice</span>
+  </div>
+  <span class="o-cue mono rv" style="--d:1500ms"><i>Scroll</i></span>
+
+  <a class="o-pass mono rv" style="--d:1700ms" href="#studio">Straight to the studio</a>
+</section>
+
+<section class="screen show" id="s1" data-room="1" data-nav="" data-fig>
+  <h2 class="sr-only">The object, turned over</h2>
+</section>
+
+<section class="screen show" id="s2" data-room="2" data-nav="" data-fig>
+  <h2 class="sr-only">The object, edge-on, with the stylus upright</h2>
+</section>
+
+<section class="screen show" id="s3" data-room="3" data-nav="" data-fig>
+  <h2 class="sr-only">The object from overhead, being written on</h2>
+</section>
+
+<div class="show-index" id="showIndex" aria-hidden="true">
+  <i></i><i></i><i></i>
+</div>
+
+<section class="screen practice" id="practice" data-room="4" data-nav="studio" data-addr="studio" data-scrim="left" data-fig>
+  <div class="inner">
+    <span class="gigaword rv-wipe" aria-hidden="true">Stylos</span>
+  </div>
+  <div class="inner">
+    <span class="mono cap cap-rule rv" style="--d:140ms" data-copy="practice.eyebrow"></span>
+
+    <div class="practice-lede rv" style="--d:430ms" data-copy="practice.lede" data-copy-rich></div>
+
+    <blockquote class="motto rv aside" style="--d:660ms">
+      <p class="motto-la"><em data-copy="practice.mottoLa"></em></p>
+      <p class="motto-en" data-copy="practice.mottoEn"></p>
+      <cite class="mono"><span data-copy="practice.citeAuthor"></span> <i data-copy="practice.citeWork"></i> <span data-copy="practice.citeRef"></span></cite>
+    </blockquote>
+  </div>
+</section>
+
+<section class="screen practice-2" id="practice2" data-room="5" data-nav="studio" data-scrim="left" data-fig>
+  <div class="inner">
+    <span class="mono cap cap-rule rv" data-copy="practice2.eyebrow"></span>
+    <h2 class="h2 rv-wipe" style="--d:140ms" data-copy="practice2.heading"></h2>
+
+    <div class="body-w rv" style="--d:430ms" data-copy="practice2.body" data-copy-rich></div>
+
+    <div class="ink-try rv" style="--d:560ms" role="radiogroup" aria-label="Ink" id="inkTry">
+      <span class="ink-try-lab mono" aria-hidden="true">Ink</span>
+      <div class="ink-seg-row">
+        <button class="ink-seg-b" type="button" role="radio" aria-checked="false" data-theme="blue"><span class="ink-chip sw-blue" aria-hidden="true"></span><span>Blue</span></button>
+        <button class="ink-seg-b" type="button" role="radio" aria-checked="true" data-theme="green"><span class="ink-chip sw-green" aria-hidden="true"></span><span>Green</span></button>
+        <button class="ink-seg-b" type="button" role="radio" aria-checked="false" data-theme="wax"><span class="ink-chip sw-wax" aria-hidden="true"></span><span>Wax</span></button>
+      </div>
+    </div>
+    <div class="tags mono rv" style="--d:700ms" data-copy="practice2.tags" data-copy-tags></div>
+  </div>
+</section>
+
+<section class="screen reg" id="registers" data-room="6" data-nav="scope" data-addr="scope" data-alias="scope/academic" data-scrim="left">
+  <div class="inner">
+    <div class="reg-title">
+      <span class="mono cap cap-rule rv" data-copy="registers.eyebrow"></span>
+      <h2 class="h2 rv-wipe" style="--d:140ms" data-copy="registers.heading"></h2>
+    </div>
+
+    <div class="reg-card" data-place="left">
+      <span class="reg-fig rv" style="--d:170ms" aria-hidden="true">01</span>
+      <span class="mono reg-num rv" style="--d:200ms" data-copy="registers.label"></span>
+      <h3 class="rv-wipe" style="--d:300ms" data-copy="registers.cardHeading"></h3>
+      <div class="body-w rv" style="--d:520ms" data-copy="registers.body" data-copy-rich></div>
+      <div class="tags mono rv" style="--d:700ms" data-copy="registers.tags" data-copy-tags></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen reg" data-room="7" data-nav="scope" data-addr="scope/3d" data-scrim="right">
+  <div class="inner">
+    <div class="reg-card" data-place="right">
+      <span class="reg-fig rv" aria-hidden="true">02</span>
+      <span class="mono reg-num rv" style="--d:60ms" data-copy="reg2.label"></span>
+      <h3 class="rv-wipe" style="--d:140ms" data-copy="reg2.cardHeading"></h3>
+      <div class="body-w rv" style="--d:430ms" data-copy="reg2.body" data-copy-rich></div>
+      <div class="tags mono rv" style="--d:640ms" data-copy="reg2.tags" data-copy-tags></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen reg" data-room="8" data-nav="scope" data-addr="scope/creative" data-scrim="left">
+  <div class="inner">
+    <div class="reg-card" data-place="left">
+      <span class="reg-fig rv" aria-hidden="true">03</span>
+      <span class="mono reg-num rv" style="--d:60ms" data-copy="reg3.label"></span>
+      <h3 class="rv-wipe" style="--d:140ms" data-copy="reg3.cardHeading"></h3>
+      <div class="body-w rv" style="--d:430ms" data-copy="reg3.body" data-copy-rich></div>
+      <div class="tags mono rv" style="--d:640ms" data-copy="reg3.tags" data-copy-tags></div>
+      <p class="aside-note aside rv" style="--d:760ms" data-copy="reg3.note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="screen works" id="works" data-room="9" data-nav="projects" data-addr="projects" data-scrim="bottom">
+  <div class="works-head">
+    <div>
+      <span class="mono cap cap-rule rv" data-copy="works.eyebrow"></span>
+      <h2 class="h2 rv-wipe" style="--d:140ms" data-copy="works.heading"></h2>
+    </div>
+    <div class="works-aside">
+      <p class="works-note rv" style="--d:430ms" data-copy="works.note"></p>
+      <button class="motion-key rv" style="--d:540ms" id="motionKey" type="button" aria-pressed="true" hidden>
+        <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><g class="mk-pause"><rect x="2.4" y="2" width="2.4" height="8" rx=".4"/><rect x="7.2" y="2" width="2.4" height="8" rx=".4"/></g><path class="mk-play" d="M3 2l7 4-7 4z"/></svg>
+        <span class="mk-label">Pause previews</span>
+      </button>
+    </div>
+  </div>
+
+  <div>
+    <div class="track" id="track" aria-label="Selected works"></div>
+    <div class="track-ui">
+      <button class="disc" id="prev" aria-label="Previous work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="disc" id="next" aria-label="Next work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="counter mono" id="counter">01 / 06</span>
+      <div class="bar"><div class="fill" id="barFill"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen studio" id="studio" data-room="10" data-nav="about" data-addr="about" data-scrim="left">
+  <div class="inner">
+    <span class="mono cap cap-rule rv" data-copy="studio.eyebrow"></span>
+    <h2 class="h2 rv-wipe" style="--d:140ms" data-copy="studio.heading"></h2>
+    <div class="studio-grid">
+
+      <div class="body-w rv" style="--d:430ms" data-copy="studio.body" data-copy-rich></div>
+      <div class="studio-media">
+        <figure class="portrait rv" id="portrait" style="--d:300ms" tabindex="0" role="button" aria-pressed="false" aria-label="Portrait of Arkadiy Avdokhin — activate to resolve the dithered plate">
+          <img src="https://res.cloudinary.com/dp3g7dyx9/image/upload/v1784828602/8f213190-623f-4ce7-b794-79ea0c5c621e.png" alt="Arkadiy Avdokhin at an archaeological site, with the colonnade and ancient remains visible" loading="lazy">
+        </figure>
+        <div class="plate-cap mono rv" style="--d:420ms">
+          <b data-copy="studio.plateName"></b><span class="cue" id="plateCue">Resolve &#8599;</span>
+        </div>
+
+        <div class="creds" data-copy="studio.creds" data-copy-creds></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen method inverted" id="method" data-room="11" data-nav="commission" data-addr="commission" data-scrim="left">
+  <div class="inner">
+    <div>
+      <span class="mono cap cap-rule rv" data-copy="method.eyebrow"></span>
+      <h2 class="h2 rv-wipe" style="--d:140ms" data-copy="method.heading"></h2>
+
+      <div class="method-steps" id="methodSteps" data-copy="method.steps" data-copy-steps></div>
+    </div>
+    <div aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="screen contact" id="contact" data-room="12" data-nav="contact" data-addr="contact" data-scrim="left" data-fig>
+  <div class="inner">
+    <div class="contact-body">
+      <span class="mono cap cap-rule rv" data-copy="contact.eyebrow"></span>
+      <h2 class="h2 rv-wipe" style="--d:140ms" data-copy="contact.heading"></h2>
+      <div class="body-w rv" style="--d:430ms" data-copy="contact.body" data-copy-rich></div>
+
+      <a class="email rv" style="--d:560ms" href="#" data-copy="site.contact.email" data-copy-mail></a>
+      <div class="avail mono rv" style="--d:700ms" data-copy="site.contact.availability"></div>
+    </div>
+  </div>
+
+  <footer class="foot rv" style="--d:820ms">
+    <div class="foot-grid" data-copy="site.footer.columns" data-copy-foot></div>
+    <div class="foot-bottom mono">
+      <span data-copy="site.footer.copyright"></span>
+
+      <button type="button" class="cons-key" id="consKey" aria-haspopup="dialog" aria-label="Open the studio console">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="2.6"/><path d="M7.6 8H14M11.4 8v2.6M13 8v1.8"/></svg>
+        <span>Console</span>
+      </button>
+      <button type="button" id="toTop" data-copy="site.footer.toTop"></button>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+  <div class="case-top">
+    <span class="mono cap" id="caseCount">01 / 06</span>
+    <button class="case-x" id="caseX" aria-label="Close case study">&#10005;</button>
+  </div>
+  <div class="case-scroll" id="caseScroll">
+
+    <header class="case-mast">
+      <div class="case-media" id="caseMedia"></div>
+      <div class="case-mast-in">
+        <span class="mono cap cap-rule" id="caseCat">&mdash;</span>
+        <h3 id="caseTitle">&mdash;</h3>
+      </div>
+    </header>
+    <div class="case-grid">
+      <p class="case-dek" id="caseDek">&mdash;</p>
+      <div class="case-body">
+        <div class="case-long" id="caseLong">&mdash;</div>
+        <dl class="facts" id="caseFacts"></dl>
+      </div>
+    </div>
+  </div>
+  <div class="case-nav">
+    <button class="disc" id="casePrev" aria-label="Previous case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="disc" id="caseNext" aria-label="Next case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span class="mono cap" id="caseStatus">&mdash;</span>
+  </div>
+</div>
+
+<div class="cons" id="cons" role="dialog" aria-modal="true" aria-labelledby="consTitle" inert>
+  <div class="cons-bar">
+    <h2 id="consTitle">Stylos &middot; console</h2>
+    <span class="cons-src" id="consSrc" data-state="seed">Seed</span>
+    <span class="sp"></span>
+    <button type="button" class="cons-btn" id="consApply">Apply to page</button>
+    <button type="button" class="cons-btn" id="consExport">Export</button>
+    <button type="button" class="cons-btn primary" id="consPublish">Publish</button>
+    <button type="button" class="cons-btn warn" id="consRevert">Revert</button>
+    <button type="button" class="cons-btn" id="consClose">Close</button>
+  </div>
+  <div class="cons-body">
+    <nav class="cons-rail" id="consRail" aria-label="Documents"></nav>
+    <div class="cons-panel" id="consPanel"><div class="cons-panel-in" id="consPanelIn"></div></div>
+  </div>
+</div>
+<script src="./js/geometry.js"></script>
+<script src="./js/figure.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
