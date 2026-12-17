@@ -1,20 +1,19 @@
-# Stylos — revision 18 (preview)
+# Stylos — revision 19 (preview)
 
 **This is a preview build, not the live site.** The live site is
 <https://www.stylos.uk/> and is served from a different repository; nothing here is
 deployed to it.
 
 What this build is: revision 17 — byte for byte what stylos.uk serves — with the promo
-recordings carried onto it. Four projects show a recording in place of a screenshot: the
-row plays the short cut of the plate in hand or under the pointer, and the case study
-opens on the long one. It also fixes the desktop reveals, which on stylos.uk finish
-before a room scrolls into view.
+recordings carried onto it, the desktop reveals fixed (on stylos.uk they finish before a
+room scrolls into view), the row's previews waking when pointed at, and *Load snapshot*
+in the Console. It is the version meant to replace stylos.uk.
 
-**It does not read Firestore.** `FB_ENABLED` in `js/firebase.js` is `false`, so the page
-runs on the copy baked into `js/app.js`. stylos.uk reads the same database, so leaving the
-read on would have meant either publishing (which changes stylos.uk) or watching the
-database overwrite the row. The Console still edits, applies and exports; Publish reports
-no project, deliberately.
+**It runs on its own Firestore collections** — `rooms_19`, `site_19`, `works_19`, in the
+same project stylos.uk uses. stylos.uk reads `rooms`, `site` and `works`, which nothing
+here reads or writes. So the Console here publishes for real: what it writes is what
+stylos.uk will show once this build is deployed there, and the live site does not see it
+until then. While the collections are empty the page runs on the copy in `js/app.js`.
 
 The reasoning for every change is in `CHANGES.md`.
 
@@ -24,9 +23,9 @@ The reasoning for every change is in `CHANGES.md`.
 
 This folder is a deployment-ready static website. Serve its root over HTTPS so that `index.html`, `favicon.ico`, `site.webmanifest`, `robots.txt`, `sitemap.xml`, and `llms.txt` are available at the site root. The live address is `https://www.stylos.uk/` (GitHub Pages; `stylos.uk` redirects to it).
 
-Revision 18 (2026-12-17): revision 17 with the promo recordings carried onto it, the desktop reveals fixed and the row's previews waking on hover. What changed from `../refactored-17/`, and why, is in `CHANGES.md`. This split build is the canonical code line; `stylos_15.html` is frozen as the last single-file revision.
+Revision 19 (2026-12-17): revision 18 — 17 with the promo recordings, the desktop reveals fixed, previews on hover — on its own Firestore collections, with *Load snapshot* in the Console and the Aphrodisias cuts starting on their best frame. What changed from `../refactored-18/`, and why, is in `CHANGES.md`; 18's own reasons are in `../refactored-18/CHANGES.md`. This split build is the canonical code line; `stylos_15.html` is frozen as the last single-file revision.
 
-**It does not read Firestore.** `FB_ENABLED` in `js/firebase.js` is `false`, so the page runs on the copy in `js/app.js` and the Console's Publish cannot write. stylos.uk reads the same database; see `docs/HANDOFF-2026-12-17.md` before turning it on.
+**It reads its own collections:** `rooms_19`, `site_19` and `works_19` in the project stylos.uk uses (`FB_SET` in `js/firebase.js`). Revision 17, on stylos.uk, reads `rooms`, `site` and `works`; nothing in this build reads or writes those. While the set is empty the page runs on the copy in `js/app.js`.
 
 ## Structure
 
@@ -37,17 +36,17 @@ Revision 18 (2026-12-17): revision 17 with the promo recordings carried onto it,
 - `assets/videos/` contains the promo recordings: a short row cut (800 × 550) and a case cut for each of four projects, each with its frame-0 poster as WebP — sixteen files, 7.8 MB.
 - `assets/og/stylos-og.jpg` is the 1200 × 630 link-preview image.
 - `assets/icons/` contains the favicon set: `favicon.svg` (green) with `favicon-blue.svg` and `favicon-wax.svg` for the other inks, `apple-touch-icon.png` (180, full bleed), `icon-192.png` and `icon-512.png` for the manifest. `favicon.ico` (16/32/48) sits at the root.
-- `tools/add-image.py` adds a project image (AVIF + WebP + the line in `js/images.js`); `tools/og-image.html` re-renders the preview image. Neither is loaded by the site.
-- `CHANGES.md` records revision 18 and the reasoning behind each value, with the recording work of 26–27 November as its appendix. Revision 17's is in `../refactored-17/CHANGES.md`.
+- `tools/add-image.py` adds a project image (AVIF + WebP + the line in `js/images.js`); `tools/og-image.html` re-renders the preview image; `tools/rotate-loop.py` makes a looping cut start on the frame its poster shows. None is loaded by the site.
+- `CHANGES.md` records revision 19 and the reasoning behind each value. Revision 18's, with the recording work of 26–27 November as its appendix, is in `../refactored-18/CHANGES.md`.
 - `SECURITY-AUDIT.md` records resolved and deployment-level security work.
-- `QA-REPORT.md` records the verification of the refactor (22 September), of revision 17 and of revision 18.
+- `QA-REPORT.md` records the verification of the refactor (22 September) and of revisions 17, 18 and 19.
 
 ## Deployment checks
 
 1. Publish the folder at `https://www.stylos.uk/` with HTTPS enabled. `CHANGES.md`, `README.md`, `QA-REPORT.md` and `SECURITY-AUDIT.md` are notes, not pages: leave them out of the published repository if they should not be public.
 2. After the deploy, paste `https://www.stylos.uk/` into Facebook's Sharing Debugger and press **Scrape Again**, so the new preview replaces the cached one.
 3. Configure the response headers listed in `SECURITY-AUDIT.md`.
-4. Confirm the Firebase API-key allowlist, App Check, Authentication users, and Firestore rules.
+4. Confirm the Firebase API-key allowlist, App Check, Authentication users, and Firestore rules. The rules must list the `_19` collections — `firebase content/rules/firestore.rules` is the deployed copy.
 5. Submit `https://www.stylos.uk/sitemap.xml` in Google Search Console and inspect the rendered URL.
 6. Test the deployed page in Google Rich Results Test and PageSpeed Insights.
 7. Confirm that the production host does not block Googlebot or OAI-SearchBot.

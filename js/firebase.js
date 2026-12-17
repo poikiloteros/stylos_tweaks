@@ -9,11 +9,15 @@ const FB_CONFIG = {
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.14.1/';
 
-const FB_ENABLED = false;
+const FB_ENABLED = true;
+
+const FB_SET = '19';
+
+const FB_COL = name => FB_SET ? name + '_' + FB_SET : name;
 
 const FB_READY = FB_ENABLED && !!FB_CONFIG.projectId && /^AIza[\w-]{35}$/.test(FB_CONFIG.apiKey || '');
 
-window.__FB = { config: FB_CONFIG, sdk: SDK, ready: FB_READY };
+window.__FB = { config: FB_CONFIG, sdk: SDK, ready: FB_READY, set: FB_SET, col: FB_COL };
 
 (async function () {
   if (!FB_READY) {
@@ -29,9 +33,9 @@ window.__FB = { config: FB_CONFIG, sdk: SDK, ready: FB_READY };
     const db = fs.getFirestore(app.initializeApp(FB_CONFIG));
 
     const [rooms, works, site] = await Promise.all([
-      fs.getDocs(fs.collection(db, 'rooms')),
-      fs.getDocs(fs.collection(db, 'works')),
-      fs.getDocs(fs.collection(db, 'site'))
+      fs.getDocs(fs.collection(db, FB_COL('rooms'))),
+      fs.getDocs(fs.collection(db, FB_COL('works'))),
+      fs.getDocs(fs.collection(db, FB_COL('site')))
     ]);
 
     const out = { rooms: {}, site: {}, works: [] };

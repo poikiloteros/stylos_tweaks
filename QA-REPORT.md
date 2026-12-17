@@ -82,3 +82,29 @@ The page reports when a room is taller than a viewport and relaxes scroll snappi
 ## Not verified
 
 - Real hardware, Safari, Firefox, a touch-screen laptop.
+
+---
+
+# Revision 19 — 17 December 2026
+
+## Static validation
+
+- All seven JavaScript files pass `node --check`; `tools/rotate-loop.py` runs; `sitemap.xml` passes `xmllint --noout`.
+- No HTML, CSS, or JavaScript source comments were added.
+- The production tree contains no `.DS_Store` file and no test harness.
+- `js/firebase.js`: `FB_ENABLED = true`, `FB_SET = '19'`. Every collection the read and the Console's Publish touch goes through `FB_COL`.
+
+## Backend
+
+- Firestore rules redeployed with the `_19` collections added to both lists, nothing else changed; reads checked from outside before and after (`site` 200, `site_19` 200, an unlisted collection 403).
+- stylos.uk's copy read before and after the deploy: identical.
+
+## Browser verification
+
+- 1440 × 900 and 375 × 812 in headless Chrome, real time: all thirteen rooms, every case study, the same results as revision 18, no console errors.
+- The row plates at rest on their posters, waking on `playing`, resting back to the poster; the case masthead's poster under its video.
+- Load snapshot: refusal of a malformed file, the live snapshot loaded, applied and reverted, an Export round-trip.
+
+## Not verified
+
+- Publish (needs the account's sign-in), sign-in from `poikiloteros.github.io`, real hardware, Safari, Firefox.

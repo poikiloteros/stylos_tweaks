@@ -1,12 +1,18 @@
 # Security audit
 
-Audit date: 22 September 2026 · updated for revision 17, 25 September 2026, and revision 18, 17 December 2026
+Audit date: 22 September 2026 · updated for revision 17, 25 September 2026, and revisions 18 and 19, 17 December 2026
+
+## Revision 19
+
+- The build reads and writes `rooms_19`, `site_19` and `works_19` (`FB_SET` in `js/firebase.js`). The Firestore rules were redeployed with those three names added to the existing read and write lists and nothing else changed; the deployed file is `firebase content/rules/firestore.rules`. The live collections' access is unchanged.
+- **Open, and older than this revision:** the write rule is `request.auth != null` — any signed-in account. Firebase's Email/Password provider lets anyone create an account from the public API key unless sign-up is switched off (Authentication → Settings → User actions → *Enable create (sign-up)*). If it is on, a stranger can make an account and publish. Turn sign-up off, or tie the rule to the one account's UID. Not changed here: it is a decision about the account, and it applies to the live collections as much as to the new ones.
+- *Load snapshot* reads a local file into the panel only; nothing it loads reaches the page before Apply or Firestore before Publish, and every address in it still passes the same allow-list and escaping when rendered.
 
 ## Revision 18
 
 - Video arrives: `media-src 'self' https://res.cloudinary.com` is added to the meta policy and to the header below. Without it a `<video>` falls through to `default-src 'self'`, so a Cloudinary-hosted MP4 published from the Console would fail silently while every local file worked.
 - Every media field (`video`, `videoPoster`, `caseVideo`, `casePoster`) passes the same allow-list and escaping as `img` before it reaches an attribute, in the row and in the case masthead.
-- `FB_ENABLED` in `js/firebase.js` is `false` in this revision: the build reads nothing from Firestore and cannot publish to it. Turning it back on restores revision 17's behaviour exactly.
+- `FB_ENABLED` in `js/firebase.js` was `false` in revision 18: the build read nothing from Firestore and could not publish to it. Revision 19 turns it on against its own collections.
 
 ## Revision 17
 

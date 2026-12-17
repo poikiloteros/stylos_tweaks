@@ -999,7 +999,7 @@ function buildCards() {
     var m = workMedia(p);
     var plate;
     if (m.video) {
-      plate = '<div class="shot has-video">'
+      plate = '<div class="shot has-video' + (m.videoPoster ? ' resting' : '') + '">'
         + (m.videoPoster ? '<img class="shot-p" src="' + esc(safeHref(m.videoPoster)) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' : '')
         + '<video class="shot-v" muted loop playsinline preload="none" disablepictureinpicture'
         + ' tabindex="-1" aria-hidden="true"'
@@ -1109,22 +1109,28 @@ function syncShots() {
 
 function shotWake(shot, v) {
   clearTimeout(v._rest); v._rest = 0;
-  shot.classList.remove('resting');
   shot.classList.add('playing');
-  if (v.paused) { var r = v.play(); if (r && r.catch) r.catch(function () {  }); }
+  var moving = !v.paused;
+  if (!moving) { var r = v.play(); if (r && r.catch) r.catch(function () {  }); }
+  if (!shot.classList.contains('resting')) return;
+  if (moving) { shot.classList.remove('resting'); return; }
+  if (v._wake) return;
+  v._wake = function () {
+    v.removeEventListener('playing', v._wake); v._wake = null;
+    if (shot.classList.contains('playing')) shot.classList.remove('resting');
+  };
+  v.addEventListener('playing', v._wake);
 }
 
 function shotRest(shot, v, soft) {
+  var veil = !!shot.querySelector('.shot-p');
   function wind() {
     v._rest = 0;
     if (!v.paused) v.pause();
-    if (!v.currentTime) { shot.classList.remove('resting'); return; }
-    v.addEventListener('seeked', function back() {
-      v.removeEventListener('seeked', back);
-      if (!shot.classList.contains('playing')) shot.classList.remove('resting');
-    });
-    try { v.currentTime = 0; } catch (e) { shot.classList.remove('resting'); }
+    try { if (v.currentTime) v.currentTime = 0; } catch (e) {  }
   }
+  if (v._wake) { v.removeEventListener('playing', v._wake); v._wake = null; }
+  if (!veil) { clearTimeout(v._rest); wind(); return; }
   if (!soft) { clearTimeout(v._rest); shot.classList.add('resting'); wind(); return; }
   if (v._rest) return;
   shot.classList.add('resting');
@@ -1412,7 +1418,7 @@ function fillCaseMedia(p, i) {
   var m = workMedia(p);
   caseVid = null;
 
-  C.media.classList.remove('has-video');
+  C.media.classList.remove('has-video', 'waiting');
   C.media.style.removeProperty('--case-arf');
   if (C.mast) C.mast.classList.remove('mast-video');
 
@@ -1427,8 +1433,10 @@ function fillCaseMedia(p, i) {
   if (C.mast) C.mast.classList.add('mast-video');
   caseWants = motionOn && !REDUCED;
 
+  C.media.classList.toggle('waiting', !!m.casePoster);
   C.media.innerHTML =
-    '<video id="caseVid" muted loop playsinline preload="metadata" disablepictureinpicture'
+    (m.casePoster ? '<img class="case-p" src="' + esc(safeHref(m.casePoster)) + '" alt="" aria-hidden="true" decoding="async">' : '')
+    + '<video id="caseVid" muted loop playsinline preload="metadata" disablepictureinpicture'
     + (m.casePoster ? ' poster="' + esc(safeHref(m.casePoster)) + '"' : '')
     + ' aria-label="' + esc(p.title) + ' \u2014 interface preview, silent"'
     + ' src="' + esc(safeHref(m.caseVideo)) + '"></video>'
@@ -1447,6 +1455,7 @@ function fillCaseMedia(p, i) {
     + '</div>';
 
   caseVid = C.media.querySelector('video');
+  caseVid.addEventListener('playing', function () { if (cIdx === i) C.media.classList.remove('waiting'); });
 
   caseRatio(m.casePoster, i);
   caseVid.addEventListener('loadedmetadata', function () {
@@ -2898,7 +2907,7 @@ var FIELD_META = {
   video:    { mono: true, pick: 'video', label: 'Row video',
               hint: 'An MP4 for the row plate — the short cut, silent. It rests on its poster and plays while the plate is pointed at or in hand. Leave it empty and the plate keeps the image.' },
   videoPoster: { mono: true, pick: 'still', label: 'Row poster',
-              hint: 'The row plate at rest. Use the cut\u2019s own first frame so the loop starts without a jump. Falls back to the image.' },
+              hint: 'The row plate at rest; the plate dissolves from it into the motion. Best as the cut\u2019s own first frame, which makes the dissolve invisible (tools/rotate-loop.py makes any frame of a looping cut its first). Falls back to the image.' },
   caseVideo: { mono: true, pick: 'video', label: 'Case video',
               hint: 'An MP4 for the case masthead — the longer cut, at its own ratio. Falls back to the row video.' },
   casePoster: { mono: true, pick: 'still', label: 'Case poster',
@@ -2954,7 +2963,7 @@ function consMark(d) {
   consSrcEl.dataset.state = consDirty ? 'dirty' : (live ? 'live' : 'seed');
   consSrcEl.textContent = consDirty
     ? 'Edited · not applied'
-    : (live ? 'Live · Firestore' : 'Seed · in this file');
+    : (live ? 'Live · Firestore' + (window.__FB && window.__FB.set ? ' · set ' + window.__FB.set : '') : 'Seed · in this file');
 }
 
 function consRoot(kind) { return kind === 'works' ? P : (kind === 'rooms' ? COPY.rooms : COPY.site); }
@@ -3471,21 +3480,98 @@ function consExport() {
   var seed = window.STYLOS.seed();
   var payload = {
     generated: new Date().toISOString(),
-    note: 'Stylos copy tree. Keys are Firestore document ids. See SECURITY-AUDIT.md.',
+    note: 'Stylos copy tree. Keys are Firestore document ids, in the collections '
+      + fbCol('rooms') + ', ' + fbCol('site') + ' and ' + fbCol('works') + '. Load snapshot in the console reads this file back.',
     collections: seed
   };
-  consDownload('stylos-copy-' + consStamp() + '.json', JSON.stringify(payload, null, 2), 'application/json');
-  consDownload('stylos-COPY-block-' + consStamp() + '.js',
+  consDownload('stylos-copy-' + consSetTag() + consStamp() + '.json', JSON.stringify(payload, null, 2), 'application/json');
+  consDownload('stylos-COPY-block-' + consSetTag() + consStamp() + '.js',
     '' + 'var COPY = ' + JSON.stringify({ rooms: seed.rooms, site: seed.site, works: null }, null, 2) + ';\n\n'
     + 'var P = ' + JSON.stringify(P, null, 2) + ';\n', 'text/javascript');
 }
 function consStamp() { return new Date().toISOString().slice(0, 10); }
+function consSetTag() { var F = window.__FB; return F && F.set ? F.set + '-' : ''; }
+
+function consLoadPick() {
+  var input = $('consFile');
+  if (!input) return;
+  input.value = '';
+  input.click();
+}
+
+function consLoadFile(file) {
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    var tree;
+    try { tree = consSnapshotTree(JSON.parse(String(reader.result))); }
+    catch (err) { consSay('Nothing loaded. ' + file.name + ' ' + (err && err.message ? err.message : String(err))); return; }
+    if (consDirty && !window.confirm('Replace the unapplied edits in the panel with ' + file.name + '?')) return;
+    COPY.rooms = tree.rooms;
+    COPY.site = tree.site;
+    P.length = 0;
+    Array.prototype.push.apply(P, tree.works);
+    COPY.works = P;
+    consSel = { kind: 'site', id: Object.prototype.hasOwnProperty.call(COPY.site, 'meta') ? 'meta' : Object.keys(COPY.site)[0] };
+    consMark(true);
+    consRailBuild();
+    consRender();
+    consSay('Loaded ' + file.name + (tree.when ? ', made ' + tree.when : '') + ': '
+      + Object.keys(tree.rooms).length + ' rooms, ' + Object.keys(tree.site).length + ' site documents, '
+      + tree.works.length + ' works. Nothing has changed on the page or in Firestore yet. '
+      + 'Apply shows it on the page; Publish writes it to ' + fbCol('rooms') + ', ' + fbCol('site') + ' and ' + fbCol('works')
+      + ', replacing what is there; Revert puts back what the panel opened with.');
+  };
+  reader.onerror = function () { consSay('Nothing loaded: ' + file.name + ' could not be read.'); };
+  reader.readAsText(file);
+}
+
+function consSnapshotTree(raw) {
+  var src = raw && raw.collections ? raw.collections : raw;
+  if (!src || typeof src !== 'object') throw new Error('is not JSON of a copy tree.');
+  function docs(v, name) {
+    if (!v || typeof v !== 'object' || Array.isArray(v) || !Object.keys(v).length) {
+      throw new Error('has no ' + name + ' documents, so it is not a Stylos snapshot. Use a file made by Export, or one shaped like it.');
+    }
+    var out = {}, k;
+    for (k in v) {
+      if (!Object.prototype.hasOwnProperty.call(v, k)) continue;
+      if (!v[k] || typeof v[k] !== 'object' || Array.isArray(v[k])) throw new Error('has a ' + name + ' document, ' + k + ', that is not an object.');
+      out[k] = consClone(v[k]);
+    }
+    return out;
+  }
+  var rooms = docs(src.rooms, 'rooms'), site = docs(src.site, 'site'), list;
+  if (Array.isArray(src.works)) {
+    list = src.works.map(function (w) { return consClone(w); });
+  } else {
+    var works = docs(src.works, 'works');
+    list = Object.keys(works).map(function (k) { var w = works[k]; w.__id = k; return w; });
+    list.sort(function (a, b) {
+      var oa = typeof a.order === 'number' ? a.order : 999, ob = typeof b.order === 'number' ? b.order : 999;
+      return oa - ob || String(a.__id).localeCompare(String(b.__id), 'en', { numeric: true });
+    });
+  }
+  list = list.map(function (w) {
+    if (!w || typeof w !== 'object') throw new Error('has a work that is not an object.');
+    delete w.__id; delete w.id; delete w.order; delete w.__k;
+    return normWork(w);
+  });
+  if (!list.length) throw new Error('has no works.');
+  var when = raw && (raw.generated || (raw._about && raw._about.read)) || '';
+  return { rooms: rooms, site: site, works: list, when: String(when).slice(0, 10) };
+}
 function consDownload(name, text, type) {
   var b = new Blob([text], { type: type + ';charset=utf-8' });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(b); a.download = name;
   document.body.appendChild(a); a.click();
   setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+function fbCol(name) {
+  var F = window.__FB;
+  return F && typeof F.col === 'function' ? F.col(name) : name;
 }
 
 function consPublish() {
@@ -3568,19 +3654,20 @@ function consWrite() {
   var seed = window.STYLOS.seed();
   consLoadFB().then(function (m) {
     var jobs = [], k;
-    for (k in seed.rooms) jobs.push(m.setDoc(m.doc(m.db, 'rooms', k), seed.rooms[k]));
-    for (k in seed.site)  jobs.push(m.setDoc(m.doc(m.db, 'site', k), seed.site[k]));
-    for (k in seed.works) jobs.push(m.setDoc(m.doc(m.db, 'works', k), seed.works[k]));
-    return m.getDocs(m.collection(m.db, 'works')).then(function (snap) {
+    for (k in seed.rooms) jobs.push(m.setDoc(m.doc(m.db, fbCol('rooms'), k), seed.rooms[k]));
+    for (k in seed.site)  jobs.push(m.setDoc(m.doc(m.db, fbCol('site'), k), seed.site[k]));
+    for (k in seed.works) jobs.push(m.setDoc(m.doc(m.db, fbCol('works'), k), seed.works[k]));
+    return m.getDocs(m.collection(m.db, fbCol('works'))).then(function (snap) {
       snap.forEach(function (d) {
         if (!Object.prototype.hasOwnProperty.call(seed.works, d.id)) {
-          jobs.push(m.deleteDoc(m.doc(m.db, 'works', d.id)));
+          jobs.push(m.deleteDoc(m.doc(m.db, fbCol('works'), d.id)));
         }
       });
       return Promise.all(jobs);
     });
   }).then(function () {
-    consSay('Published. ' + Object.keys(seed.rooms).length + ' rooms, '
+    consSay('Published to ' + fbCol('rooms') + ', ' + fbCol('site') + ' and ' + fbCol('works') + ': '
+      + Object.keys(seed.rooms).length + ' rooms, '
       + Object.keys(seed.site).length + ' site documents, ' + Object.keys(seed.works).length + ' works.');
     consMark(false);
   }).catch(function (err) {
@@ -3632,6 +3719,8 @@ function initConsole() {
   $('consClose').addEventListener('click', closeConsole);
   $('consApply').addEventListener('click', consApply);
   $('consExport').addEventListener('click', consExport);
+  $('consLoad').addEventListener('click', consLoadPick);
+  $('consFile').addEventListener('change', function () { consLoadFile(this.files && this.files[0]); });
   $('consPublish').addEventListener('click', consPublish);
   $('consRevert').addEventListener('click', function () {
     if (!consDirty || window.confirm('Discard every change made since this panel was opened?')) consRevert();

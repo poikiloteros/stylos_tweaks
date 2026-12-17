@@ -976,10 +976,10 @@ html:not(.js) .shot .scan { opacity: .9; }
   position: absolute; inset: 0; z-index: 1; display: block;
   width: 100%; height: 100%; object-fit: cover; object-position: top center;
   filter: saturate(.52) contrast(1.02) brightness(.9);
-  transition: filter 620ms var(--ease), opacity 440ms var(--ease);
+  transition: filter 620ms var(--ease), opacity 240ms var(--ease);
 }
 .shot .shot-p { z-index: 0; }
-.shot.resting video { opacity: 0; }
+.shot.resting video { opacity: 0; transition-duration: 620ms, 440ms; }
 .shot.playing video, .shot.playing .shot-p,
 .card:hover .shot video,
 .card:focus-visible .shot video { filter: none; }
@@ -1257,6 +1257,12 @@ html:not(.js) .cred { opacity: 1; transform: none; }
 }
 .case-media.has-video::before,
 .case-media.has-video::after { display: none; }
+.case-media.has-video .case-p {
+  position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%;
+  object-fit: contain; object-position: center; filter: none; transform: none; transition: none;
+}
+.case-media.has-video video { position: relative; z-index: 1; transition: opacity 240ms var(--ease); }
+.case-media.waiting video { opacity: 0; }
 .case-mast.mast-video .case-mast-in {
   position: static; padding: clamp(18px, 2.6vw, 34px) var(--gutter) 0;
 }

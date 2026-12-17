@@ -18,6 +18,7 @@ Contact: studio@stylos.uk
 
 - Aphrodisias 3D Epigraphy: an online platform of interactive 3D models and scholarly object records from late antique Aphrodisias, University of Oxford
 - Festivals & Society: a public-facing website and searchable database on festivals in Roman-era Egypt, University of Vienna — https://festivals-egypt.org
+- EREN: a research atlas of fourth-century imperial officials and their inscriptions, for a Marie Skłodowska-Curie fellowship at the Faculty of History, University of Warsaw
 - Portrait painter: a portfolio website for an Oxford-based painter, with an artist's back office and a managed image pipeline
 - Immersive story artist portfolio: an animated portfolio for a London-based performer, with a back office and online checkout
 - Independent school: a pilot website system for a small private school in Oxford
