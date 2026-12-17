@@ -15,7 +15,6 @@ var COPY = {
 
     practice: {
       eyebrow: 'The name',
-
       lede: 'Stylos is simple and reliable, precise and versatile. It brings together antiquity and modern day, creativity and precision.\n\nWe build websites for academic and heritage projects, creative professionals and businesses.',
       mottoLa: 'Saepe stilum uertas, iterum quae digna legi sint scripturus.',
       mottoEn: 'Turn the stylus often, if you mean to write something worth a second reading.',
@@ -27,11 +26,14 @@ var COPY = {
     practice2: {
       eyebrow: 'What Stylos does',
       heading: 'Agility and precision—delivered reliably and with style',
-
       body: [
         'We build bespoke websites, relational databases, and mobile applications.',
-        { cls: 'hand-over', t: 'Whether you have an evolving research programme, an intricate archive, an exhibition of artwork, or a specific audience you need to reach—we match your pace, adapt to the brief, and deliver.' },
-        { cls: 'hand-over aside', t: '(You already get to choose the palette!)' }
+        {
+          cls: 'hand-over',
+          t: 'Whether you have an evolving research programme, an intricate archive, an exhibition of artwork, or a specific audience you need to reach—we match your pace, adapt to the brief, and deliver.'
+        },
+        { cls: 'hand-over', t: '' },
+        { cls: 'hand-over aside', t: '(You already  get to choose the palette)' }
       ],
       tags: []
     },
@@ -41,19 +43,27 @@ var COPY = {
       heading: 'Three kinds of commission.',
       label: 'Research & humanities',
       cardHeading: 'Project websites, databases, archives',
-      body: ['Grant outputs, relational databases and project platforms—built to be used and cited, and to hold up under scholarly scrutiny. Designed from inside research, by an active academic who understands what a fellow researcher, a student, or an advisory board expects to see'],
+      body: [
+        'Grant outputs, relational databases and project platforms—built to be used and cited, and to hold up under scholarly scrutiny. Designed from inside research, by an active academic who understands what a fellow researcher, a student, or an advisory board expects to see'
+      ],
       tags: ['academic projects', 'SQL Databases', 'scholarly archives']
     },
+
     reg2: {
       label: 'Heritage & archaeology',
       cardHeading: '3D models, photogrammetry, outreach visualisations',
-      body: ['3D models of ancient objects and structures—created from scratch through photogrammetry or supplied by you, annotated, embedded. Storyboards and visual archives made legible for scholars, funders and the public. Built from first-hand experience of archaeological practice and collaborations with museums'],
+      body: [
+        '3D models of ancient objects and structures—created from scratch through photogrammetry or supplied by you, annotated, embedded. Storyboards and visual archives made legible for scholars, funders and the public. Built from first-hand experience of archaeological practice and collaborations with museums'
+      ],
       tags: ['3D visualisation', 'photogrammetry', 'storyboards']
     },
+
     reg3: {
       label: 'Creative & independent',
       cardHeading: 'Portfolios & personal webpages for creative businesses',
-      body: ['Editorial websites for creative professionals and businesses. Design that catches the tone of a practice: bespoke style, and branding, engaging user interfaces complete with back offices and online payment systems'],
+      body: [
+        'Editorial websites for creative professionals and businesses. Design that catches the tone of a practice: bespoke style, and branding, engaging user interfaces complete with back offices and online payment systems'
+      ],
       tags: ['Editorial design', 'Engagement', 'Back office', 'Payments'],
       note: 'What you do may range. What we do is reliably good'
     },
@@ -61,17 +71,33 @@ var COPY = {
     works: {
       eyebrow: 'Selected projects',
       heading: 'Websites, databases, portfolios',
-      note: 'A selection of Stylos\u2019 projects. They range from research outputs to 3D visualisations and to independent creatives. Much of the work is commissioned privately or expects an institutional launch, so items are shown as far as their status allows.'
+      note: 'A selection of Stylos’ projects. They range from research outputs to 3D visualisations and to independent creatives. Much of the work is commissioned privately or expects an institutional launch, so items are shown as far as their status allows.'
     },
 
     method: {
       eyebrow: 'Commission progression',
       heading: 'How Stylos goes about work',
       steps: [
-        { n: 'I',   h: 'Read',      p: 'It starts with your material: the goal and audiences, your data and insights, and where you would like to go with it' },
-        { n: 'II',  h: 'Structure', p: 'Architecture before decoration: we discuss and approve the scope of the project, timeline, implementation and revisions: you will know what to expect and when, and the date your website or app can be launched. Once the offer is accepted, the work starts in agreed stages' },
-        { n: 'III', h: 'Draw',      p: 'Aesthetic choices—typography, palette, pace and atmosphere, set to the register of the work—scholarly, creative or commercial. The discussion can be as technical as you would like, or a turnkey solution can be offered' },
-        { n: 'IV',  h: 'Keep',      p: 'Full documentation is offered on handover, alongside hosting advice and maintenance options. Sites built to work sustainably and to age well' }
+        {
+          n: 'I',
+          h: 'Read',
+          p: 'It starts with your material: the goal and audiences, your data and insights, and where you would like to go with it'
+        },
+        {
+          n: 'II',
+          h: 'Structure',
+          p: 'Architecture before decoration: we discuss and approve the scope of the project, timeline, implementation and revisions: you will know what to expect and when, and the date your website or app can be launched. Once the offer is accepted, the work starts in agreed stages'
+        },
+        {
+          n: 'III',
+          h: 'Draw',
+          p: 'Aesthetic choices—typography, palette, pace and atmosphere, set to the register of the work—scholarly, creative or commercial. The discussion can be as technical as you would like, or a turnkey solution can be offered'
+        },
+        {
+          n: 'IV',
+          h: 'Keep',
+          p: 'Full documentation is offered on handover, alongside hosting advice and maintenance options. Sites built to work sustainably and to age well'
+        }
       ]
     },
 
@@ -79,23 +105,31 @@ var COPY = {
       eyebrow: 'About Stylos',
       heading: 'A practice rooted in classics, built for the present.',
       body: [
-        'Stylos is a one-person practice led by {b|Arkadiy (Arik) Avdokhin}, a historian and archaeologist at the University of Oxford and Wolfson College—PhD (King\u2019s College London), a recent Marie Skłodowska-Curie Fellow at the Faculty of Classics, with ongoing projects in 3D visualisations in archaeology of Asia Minor and the Near East.',
-        { cls: 'aside', t: 'The web design work grew naturally out of the research and archaeological practice. The same habits—structure, provenance, longevity, multilingual and accessible by default—shape every website, whether it serves a research grant a creative or a business project.' },
-        { cls: 'studio-tail aside', t: 'Informed by Arik\u2019s experience with grant timelines and work-package deliverables, engagements are targeted and individually scoped.' }
+        'Stylos is a one-person practice led by {link|Arkadiy (Arik) Avdokhin|https://www.classics.ox.ac.uk/people/dr-arkadiy-avdokhin}, a historian and archaeologist at the University of Oxford and Wolfson College—PhD (King’s College London), a recent Marie Skłodowska-Curie Fellow at the Faculty of Classics, with ongoing projects in 3D visualisations in archaeology of Asia Minor and the Near East.',
+        {
+          cls: 'aside',
+          t: 'The web design work grew naturally out of the research and archaeological practice. The same habits—structure, provenance, longevity, multilingual and accessible by default—shape every website, whether it serves a research grant a creative or a business project.'
+        },
+        {
+          cls: 'studio-tail aside',
+          t: 'Informed by Arik’s experience with grant timelines and work-package deliverables, engagements are targeted and individually scoped.'
+        }
       ],
       plateName: 'Arkadiy (Arik) Avdokhin',
       creds: [
-        { b: 'Ph.D, Classics',                v: 'King\u2019s College London' },
+        { b: 'Ph.D, Classics', v: 'King’s College London' },
         { b: 'Marie Skłodowska-Curie Fellow', v: 'Faculty of Classics, Oxford' },
-        { b: 'Fellow',                        v: 'Wolfson College, Oxford' },
-        { b: '3D & visualisation',            v: 'Photogrammetry · GLAM' }
+        { b: 'Fellow', v: 'Wolfson College, Oxford' },
+        { b: '3D & visualisation', v: 'Photogrammetry · GLAM' }
       ]
     },
 
     contact: {
       eyebrow: 'Correspondence',
       heading: 'Start a commission, or simply get a conversation going.',
-      body: ['Write a few lines about the project—what it is, who it is for; Stylos will write back swiftly.']
+      body: [
+        'Write a few lines about the project—what it is, who it is for; Stylos will write back swiftly.'
+      ]
     }
   },
 
@@ -107,24 +141,29 @@ var COPY = {
     },
 
     header: {
-      studio:     'Studio',
-      scope:      'Scope',
-      projects:   'Projects',
-      about:      'About',
+      studio: 'Studio',
+      scope: 'Scope',
+      projects: 'Projects',
+      about: 'About',
       commission: 'Commission',
-      contact:    'Contact'
+      contact: 'Contact'
     },
 
-    contact: {
-      email: 'studio@stylos.uk',
-      availability: 'Commissions open for 2026'
-    },
+    contact: { email: 'studio@stylos.uk', availability: 'Commissions open for 2026' },
 
     footer: {
       columns: [
-        { h: 'Studio',    lines: ['17  Garford street', 'Oxford OX2  6UY', 'United Kingdom'] },
-        { h: 'Inquiries', links: [{ label: 'studio@stylos.uk', href: 'mailto:studio@stylos.uk' }] },
-        { h: 'Registers', lines: ['Research & humanities', 'Heritage & visualisation', 'Creative & independent'] }
+        { h: 'Studio', lines: ['17  Garford street', 'Oxford OX2  6UY', 'United Kingdom'] },
+        {
+          h: 'Inquiries',
+          links: [
+            { label: 'studio@stylos.uk', href: 'mailto:studio@stylos.uk' }
+          ]
+        },
+        {
+          h: 'Registers',
+          lines: ['Research & humanities', 'Heritage & visualisation', 'Creative & independent']
+        }
       ],
       copyright: '© 2026 Stylos — Oxford',
       toTop: 'Top ↑'
@@ -138,14 +177,64 @@ var TOKENS = {
   ink: function (label) {
     return '<button type="button" class="ink-nudge" id="inkNudge">' + esc(label) + '</button>';
   },
-  b: function (label) { return '<strong>' + esc(label) + '</strong>'; }
+  b: function (label, href) {
+    var s = '<strong>' + esc(label) + '</strong>', h = href ? linkHref(href) : '';
+    return h ? linkHTML(h, s, 'tx-link tx-name') : s;
+  },
+  link: function (label, href) {
+    var h = linkHref(href || label);
+    if (!h) return esc(label);
+    return linkHTML(h, esc(label) + (isExternal(h) ? ARROW : ''), 'tx-link');
+  }
 };
 
+var ARROW = '<span class="tx-arrow" aria-hidden="true">↗</span>';
+var RICH = /\{(\w+)\|([^{}|]*)(?:\|([^{}]*))?\}|((?:https?:\/\/|www\.)[^\s<>"{}]+)/gi;
+
 function expand(text) {
-  return esc(String(text == null ? '' : text))
-    .replace(/\{(\w+)\|([^}]*)\}/g, function (all, name, label) {
-      return TOKENS[name] ? TOKENS[name](label) : all;
-    });
+  var s = String(text == null ? '' : text), out = '', last = 0, m, fn, u, h;
+  RICH.lastIndex = 0;
+  while ((m = RICH.exec(s))) {
+    out += esc(s.slice(last, m.index));
+    if (m[4]) {
+      u = trimUrl(m[4]);
+      h = linkHref(u[0]);
+      out += (h ? linkHTML(h, esc(u[0]) + ARROW, 'tx-link') : esc(u[0])) + esc(u[1]);
+    } else {
+      fn = TOKENS[m[1].toLowerCase()];
+      out += fn ? fn(m[2], m[3]) : esc(m[0]);
+    }
+    last = RICH.lastIndex;
+  }
+  return out + esc(s.slice(last));
+}
+
+function trimUrl(u) {
+  var tail = '', c;
+  while (u.length > 1) {
+    c = u.charAt(u.length - 1);
+    if (/[.,;:!?'"‘’“”]/.test(c) ||
+        (c === ')' && u.split(')').length > u.split('(').length) ||
+        (c === ']' && u.split(']').length > u.split('[').length)) {
+      tail = c + tail; u = u.slice(0, -1);
+    } else break;
+  }
+  return [u, tail];
+}
+
+function linkHref(h) {
+  h = String(h == null ? '' : h).trim();
+  if (/^www\./i.test(h)) h = 'https://' + h;
+  return (h && safeHref(h) === h) ? h : '';
+}
+function isExternal(h) { return /^https?:\/\//i.test(h); }
+function linkHTML(href, inner, cls) {
+  var ext = isExternal(href);
+  return '<a class="' + cls + '" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>'
+       + inner + (ext ? '<span class="sr-only"> (opens in a new tab)</span>' : '') + '</a>';
+}
+function hostOf(h) {
+  return String(h).replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '');
 }
 
 function safeHref(h) {
@@ -193,7 +282,7 @@ function fillSteps(el, steps) {
   fillList(el, steps, function (s, i) {
     return '<div class="step" data-step="' + i + '">'
          + '<span class="n mono">' + esc(s.n) + '</span>'
-         + '<div><h3>' + esc(s.h) + '</h3><p>' + esc(s.p) + '</p></div></div>';
+         + '<div><h3>' + esc(s.h) + '</h3><p>' + expand(s.p) + '</p></div></div>';
   });
 }
 
@@ -224,6 +313,7 @@ function renderCopy(src) {
     if ('copySteps' in d) { fillSteps(el, v); return; }
     if ('copyCreds' in d) { fillCreds(el, v); return; }
     if ('copyFoot'  in d) { fillFoot(el, v);  return; }
+    if ('copyInline' in d) { el.innerHTML = expand(v); return; }
 
     if ('copyMail'  in d) { el.textContent = v; el.setAttribute('href', 'mailto:' + v); return; }
     el.textContent = v;
@@ -231,7 +321,7 @@ function renderCopy(src) {
 
   var meta = copyAt('site.meta', src);
   if (meta) {
-    if (meta.title) document.title = meta.title;
+    if (meta.title) { document.title = meta.title; BASE_TITLE = meta.title; }
     var m = document.querySelector('meta[name="description"]');
     if (m && meta.description) m.setAttribute('content', meta.description);
   }
@@ -245,13 +335,14 @@ function syncJSONLD(src) {
   try { data = JSON.parse(el.textContent); } catch (e) { return; }
   var meta = copyAt('site.meta', src), ct = copyAt('site.contact', src);
   var foot = copyAt('site.footer', src);
-  if (meta && meta.description) data.description = meta.description;
-  if (ct && ct.email) data.email = ct.email;
+  function one(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  if (meta && meta.description) data.description = one(meta.description);
+  if (ct && ct.email) data.email = one(ct.email);
 
   var col = foot && foot.columns && foot.columns[0];
   if (col && col.lines && col.lines.length >= 2 && data.address) {
-    var pc = String(col.lines[1]).match(/^(.*?)\s+([A-Z]{1,2}\d[\dA-Z]?\s*\d[A-Z]{2})$/i);
-    data.address.streetAddress = String(col.lines[0]);
+    var pc = one(col.lines[1]).match(/^(.*?)\s+([A-Z]{1,2}\d[\dA-Z]?\s*\d[A-Z]{2})$/i);
+    data.address.streetAddress = one(col.lines[0]);
     if (pc) { data.address.addressLocality = pc[1]; data.address.postalCode = pc[2]; }
   }
   el.textContent = JSON.stringify(data, null, 2);
@@ -281,24 +372,47 @@ function applyRemote(r) {
     var w = r.works.slice().sort(function (a, b) {
       return (a.order === undefined ? 999 : a.order) - (b.order === undefined ? 999 : b.order);
     });
-    P.length = 0; Array.prototype.push.apply(P, w);
+    P.length = 0; Array.prototype.push.apply(P, w.map(normWork));
     applyLocalWorkAssets();
   }
 }
 
+var WORK_FIELDS = ['title', 'slug', 'cat', 'client', 'status', 'register', 'scope', 'live', 'img',
+                   'video', 'videoPoster', 'caseVideo', 'casePoster',
+                   'desc', 'longText', 'quote', 'quoteBy', 'sections', 'roman'];
+
+function normWork(w) {
+  var o = {}, k, i;
+  w = w || {};
+  for (i = 0; i < WORK_FIELDS.length; i++) {
+    k = WORK_FIELDS[i];
+    o[k] = (w[k] !== undefined && w[k] !== null) ? w[k] : (k === 'sections' ? [] : '');
+  }
+  for (k in w) if (Object.prototype.hasOwnProperty.call(w, k) && !(k in o)) o[k] = w[k];
+  return o;
+}
+
 var INTRO = {
-  TOTAL:   5000,
+  TOTAL:   3200,
 
   brief:    620,
-  turn0:   1020,
+  turn0:    800,
 
-  turn:     480,
-  cod:     2620,
-  step0:   3060,
-  step:    1680,
-  word:    3300,
+  turn:     340,
+  cod:     1900,
+  step0:   2220,
+  step:     900,
+  word:    2300,
   fade:     900
 };
+
+var SEEN_KEY = 'stylos-intro';
+function introSeen() {
+  try { return sessionStorage.getItem(SEEN_KEY) === '1'; } catch (e) { return false; }
+}
+function markIntroSeen() {
+  try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
+}
 
 var LANDING = { trim: 1.00, dx: 0.03, dy: -0.07, dxM: 0.00, dyM: -0.235 };
 var BOX = { x0: 0, y0: 0, x1: 1, y1: 1, measured: false };
@@ -493,7 +607,9 @@ var Intro = (function () {
     el.style.setProperty('--turn', INTRO.turn + 'ms');
     el.style.setProperty('--shrink', INTRO.step + 'ms');
 
-    if (REDUCED || deepLinked()) {
+    var brief = REDUCED || deepLinked() || introSeen();
+    markIntroSeen();
+    if (brief) {
       el.classList.add('s1', 'q4', 'cod', 'k', 'word');
       at(REDUCED ? 320 : INTRO.brief, function () { finish(done); });
       return;
@@ -540,15 +656,6 @@ var Intro = (function () {
   };
 })();
 
-var LOCAL_WORK_IMAGES = {
-  "aphrodisias-3d-epigraphy": "./assets/images/projects/aphrodisias-3d-epigraphy.png",
-  "festivals-and-society": "./assets/images/projects/festivals-and-society.png",
-  "story-artist": "./assets/images/projects/performer.png",
-  "independent-school": "./assets/images/projects/russian-lyceum.png",
-  "portrait-painter": "./assets/images/projects/sofia-sharomazova.png",
-  "sofia-sharomazova": "./assets/images/projects/sofia-sharomazova.png"
-};
-
 var MEDIA_3DAPH = {
   video: "./assets/videos/aphrodisias-3d-epigraphy-carousel.mp4",
   videoPoster: "./assets/videos/aphrodisias-3d-epigraphy-carousel.webp",
@@ -586,18 +693,8 @@ var UNASSIGNED_MEDIA = [];
 
 var MEDIA_KEYS = ['img', 'video', 'videoPoster', 'caseVideo', 'casePoster'];
 
-function normWork(w) {
-  if (!w || typeof w !== 'object') return w;
-  MEDIA_KEYS.forEach(function (k) {
-    w[k] = (w[k] == null || typeof w[k] === 'object') ? '' : String(w[k]);
-  });
-  return w;
-}
-
 function applyLocalWorkAssets() {
   P.forEach(function (project) {
-    normWork(project);
-    if (LOCAL_WORK_IMAGES[project.slug]) project.img = LOCAL_WORK_IMAGES[project.slug];
     var v = LOCAL_WORK_VIDEOS[project.slug];
     if (!v) return;
     Object.keys(v).forEach(function (k) { if (!project[k]) project[k] = v[k]; });
@@ -607,13 +704,21 @@ function applyLocalWorkAssets() {
 function workMedia(p) {
   p = p || {};
   var cv = p.caseVideo || p.video || '';
+  var still = stillSrc(p.img);
   return {
     still: p.img || '',
     video: p.video || '',
-    videoPoster: p.videoPoster || p.img || '',
+    videoPoster: stillSrc(p.videoPoster) || still,
     caseVideo: cv,
-    casePoster: p.casePoster || (!p.caseVideo && p.videoPoster) || p.img || ''
+    casePoster: stillSrc(p.casePoster) || (!p.caseVideo && stillSrc(p.videoPoster)) || still
   };
+}
+
+function stillSrc(u) {
+  u = String(u || '').trim();
+  if (!u) return '';
+  var li = localImage(u);
+  return li ? imagePath(li.name, li.e.fallback, 'webp') : u;
 }
 
 function localMedia(kind) {
@@ -624,7 +729,6 @@ function localMedia(kind) {
     Object.keys(m).forEach(function (f) { add(m[f]); });
   });
   UNASSIGNED_MEDIA.forEach(add);
-  Object.keys(LOCAL_WORK_IMAGES).forEach(function (k) { add(LOCAL_WORK_IMAGES[k]); });
   return out.filter(function (u) {
     var isVideo = /\.(mp4|webm|mov)$/i.test(u);
     return kind === 'video' ? isVideo : !isVideo;
@@ -659,7 +763,7 @@ var P = [
         ]
       }
     ],
-    img: "./assets/images/projects/aphrodisias-3d-epigraphy.png"
+    img: './assets/images/projects/aphrodisias-3d-epigraphy-1200.webp'
   },
 
   {
@@ -694,7 +798,7 @@ var P = [
         ]
       }
     ],
-    img: "./assets/images/projects/festivals-and-society.png"
+    img: './assets/images/projects/festivals-and-society-1200.webp'
   },
 
   {
@@ -765,7 +869,7 @@ var P = [
         ]
       }
     ],
-    img: "./assets/images/projects/sofia-sharomazova.png"
+    img: './assets/images/projects/portrait-painter-1200.webp'
   },
 
   {
@@ -800,7 +904,7 @@ var P = [
         ]
       }
     ],
-    img: "./assets/images/projects/performer.png"
+    img: './assets/images/projects/story-artist-1200.webp'
   },
 
   {
@@ -834,13 +938,46 @@ var P = [
         ]
       }
     ],
-    img: "./assets/images/projects/russian-lyceum.png"
+    img: './assets/images/projects/independent-school-1200.webp'
   }
 
 ];
 
+(function () { for (var i = 0; i < P.length; i++) P[i] = normWork(P[i]); })();
+
 COPY.works = P;
 applyLocalWorkAssets();
+
+var IMAGES = window.STYLOS_IMAGES || {};
+var IMG_DIR = './assets/images/projects/';
+var CARD_SIZES = '(max-width: 900px) 92vw, (max-width: 1042px) 250px, (max-width: 1708px) 24vw, 410px';
+
+function localImage(src) {
+  var m = /(?:^|\/)assets\/images\/projects\/([a-z0-9-]+)\.(?:png|jpe?g|webp|avif)$/i.exec(String(src || '').trim());
+  if (!m) return null;
+  var stem = m[1].toLowerCase(), cut = stem.replace(/-\d+$/, ''), k, was;
+  if (IMAGES[stem]) return { name: stem, e: IMAGES[stem] };
+  if (IMAGES[cut]) return { name: cut, e: IMAGES[cut] };
+  for (k in IMAGES) {
+    was = IMAGES[k].was || [];
+    if (was.indexOf(stem) >= 0 || was.indexOf(cut) >= 0) return { name: k, e: IMAGES[k] };
+  }
+  return null;
+}
+function imagePath(name, w, ext) { return IMG_DIR + name + '-' + w + '.' + ext; }
+function srcsetOf(li, ext) {
+  return li.e.widths.map(function (w) { return imagePath(li.name, w, ext) + ' ' + w + 'w'; }).join(', ');
+}
+function pictureHTML(src, alt, sizes, attrs) {
+  var li = localImage(src);
+  attrs = attrs || '';
+  if (!li) return '<img src="' + esc(safeHref(src)) + '" alt="' + esc(alt) + '"' + attrs + '>';
+  return '<picture>'
+    + '<source type="image/avif" srcset="' + esc(srcsetOf(li, 'avif')) + '" sizes="' + sizes + '">'
+    + '<source type="image/webp" srcset="' + esc(srcsetOf(li, 'webp')) + '" sizes="' + sizes + '">'
+    + '<img src="' + esc(imagePath(li.name, li.e.fallback, 'webp')) + '" width="' + li.e.w + '" height="' + li.e.h + '"'
+    + ' alt="' + esc(alt) + '"' + attrs + '></picture>';
+}
 
 var track = $('track'), counter = $('counter'), barFill = $('barFill');
 var wIdx = 0, suppress = false;
@@ -863,6 +1000,7 @@ function buildCards() {
     var plate;
     if (m.video) {
       plate = '<div class="shot has-video">'
+        + (m.videoPoster ? '<img class="shot-p" src="' + esc(safeHref(m.videoPoster)) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' : '')
         + '<video class="shot-v" muted loop playsinline preload="none" disablepictureinpicture'
         + ' tabindex="-1" aria-hidden="true"'
         + (m.videoPoster ? ' poster="' + esc(safeHref(m.videoPoster)) + '"' : '')
@@ -870,7 +1008,7 @@ function buildCards() {
         + '<span class="scan" aria-hidden="true"></span>';
     } else if (m.still) {
       plate = '<div class="shot">'
-        + '<img loading="lazy" alt="' + esc(p.title) + ' \u2014 interface study" src="' + esc(safeHref(m.still)) + '">'
+        + pictureHTML(m.still, p.title + ' \u2014 interface study', CARD_SIZES, ' loading="lazy" decoding="async"')
         + '<span class="scan" aria-hidden="true"></span>';
     } else {
       plate = '<div class="shot veiled"><span class="veil mono">Shown on request</span>';
@@ -883,8 +1021,30 @@ function buildCards() {
     track.appendChild(b);
   });
   cards = Array.prototype.slice.call(track.children);
+  hoverIdx = -1;
+  cards.forEach(function (card, i) {
+    card.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') pointAt(i); });
+    card.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') pointAway(i); });
+    card.addEventListener('focus', function () { if (card.matches(':focus-visible')) pointAt(i); });
+    card.addEventListener('blur', function () { pointAway(i); });
+  });
   motionSync();
   syncShots();
+}
+
+var hoverIdx = -1, hoverOff = 0;
+var HOVER_GRACE = 160, SHOT_REST = 440;
+
+function pointAt(i) {
+  clearTimeout(hoverOff); hoverOff = 0;
+  if (dragging || hoverIdx === i) return;
+  hoverIdx = i;
+  syncShots();
+}
+function pointAway(i) {
+  if (hoverIdx !== i) return;
+  clearTimeout(hoverOff);
+  hoverOff = setTimeout(function () { hoverOff = 0; hoverIdx = -1; syncShots(); }, HOVER_GRACE);
 }
 
 var motionBtn = $('motionKey');
@@ -930,21 +1090,45 @@ function watchWorks() {
 function syncShots() {
   if (!cards.length) return;
   var open = caseEl && caseEl.classList.contains('open');
-  var allowed = motionOn && worksSeen && !document.hidden && !open;
+  var shown = worksSeen && !document.hidden && !open;
+  var allowed = motionOn && shown;
   cards.forEach(function (card, i) {
     var v = card.querySelector('video.shot-v');
     if (!v) return;
     var shot = card.querySelector('.shot');
-    var live = allowed && (STACKED.matches ? card.classList.contains('is-mid') : i === wIdx);
+    var live = allowed && (hoverIdx >= 0 ? i === hoverIdx
+                                         : (STACKED.matches ? card.classList.contains('is-mid') : i === wIdx));
     if (live) {
-      if (shot) shot.classList.add('playing');
-      if (v.paused) { var r = v.play(); if (r && r.catch) r.catch(function () {  }); }
+      shotWake(shot, v);
       return;
     }
-    if (shot) shot.classList.remove('playing');
-    if (!v.paused) v.pause();
-    if (v.currentTime) { try { v.currentTime = 0; } catch (e) {  } }
+    shot.classList.remove('playing');
+    if (!v.paused || v.currentTime) shotRest(shot, v, shown && !REDUCED);
   });
+}
+
+function shotWake(shot, v) {
+  clearTimeout(v._rest); v._rest = 0;
+  shot.classList.remove('resting');
+  shot.classList.add('playing');
+  if (v.paused) { var r = v.play(); if (r && r.catch) r.catch(function () {  }); }
+}
+
+function shotRest(shot, v, soft) {
+  function wind() {
+    v._rest = 0;
+    if (!v.paused) v.pause();
+    if (!v.currentTime) { shot.classList.remove('resting'); return; }
+    v.addEventListener('seeked', function back() {
+      v.removeEventListener('seeked', back);
+      if (!shot.classList.contains('playing')) shot.classList.remove('resting');
+    });
+    try { v.currentTime = 0; } catch (e) { shot.classList.remove('resting'); }
+  }
+  if (!soft) { clearTimeout(v._rest); shot.classList.add('resting'); wind(); return; }
+  if (v._rest) return;
+  shot.classList.add('resting');
+  v._rest = setTimeout(wind, SHOT_REST);
 }
 
 document.addEventListener('visibilitychange', function () { syncShots(); caseVidSync(); });
@@ -956,7 +1140,7 @@ track.addEventListener('click', function (e) {
   e.preventDefault();
   if (suppress) return;
   var i = cards.indexOf(card);
-  if (i >= 0) openCase(i);
+  if (i >= 0) caseMorph(card, i);
 });
 
 function centerOn(i) {
@@ -1116,6 +1300,7 @@ var caseEl = $('case');
 var C = {
   count: $('caseCount'), cat: $('caseCat'), title: $('caseTitle'), long: $('caseLong'),
   dek: $('caseDek'), facts: $('caseFacts'), media: $('caseMedia'), status: $('caseStatus'),
+  live: $('caseLive'),
   mast: caseEl.querySelector('.case-mast'), scroll: $('caseScroll')
 };
 
@@ -1137,26 +1322,88 @@ function fillCase(i) {
   C.cat.textContent = p.cat;
   C.title.textContent = p.title;
 
-  if (C.dek) C.dek.textContent = p.desc || '';
+  if (C.dek) C.dek.innerHTML = expand(p.desc || '');
 
   var html = String(p.longText || '')
     .split(/\n\s*\n/)
-    .map(function (para) { return '<p>' + esc(para.trim()) + '</p>'; })
+    .map(function (para) { para = para.trim(); return para ? '<p>' + expand(para) + '</p>' : ''; })
     .join('');
+  if (String(p.quote || '').trim()) {
+    html += '<blockquote class="case-quote"><p>' + expand(String(p.quote).trim()) + '</p>'
+          + (String(p.quoteBy || '').trim() ? '<cite class="mono">' + esc(String(p.quoteBy).trim()) + '</cite>' : '')
+          + '</blockquote>';
+  }
   (p.sections || []).forEach(function (sec) {
-    html += '<h4>' + esc(sec.h) + '</h4>';
-    (sec.p || []).forEach(function (para) { html += '<p>' + esc(para) + '</p>'; });
+    if (!sec) return;
+    if (typeof sec === 'string') { if (sec.trim()) html += '<p>' + expand(sec) + '</p>'; return; }
+    if (String(sec.h || '').trim()) html += '<h4>' + esc(sec.h) + '</h4>';
+    (sec.p || []).forEach(function (para) {
+      if (String(para || '').trim()) html += '<p>' + expand(para) + '</p>';
+    });
   });
   C.long.innerHTML = html;
 
+  var live = linkHref(p.live);
+  if (live && !isExternal(live)) live = '';
+  if (C.live) {
+    C.live.hidden = !live;
+    C.live.setAttribute('href', live || '#');
+  }
+
   C.status.textContent = p.status;
   C.facts.innerHTML =
-    row('Client', p.client) + row('Register', p.register) + row('Scope', p.scope) + row('Status', p.status);
+    row('Client', p.client) + row('Register', p.register) + row('Scope', p.scope) + row('Status', p.status)
+    + (live ? '<div class="f"><dt>Live site</dt><dd>' + linkHTML(live, esc(hostOf(live)) + ARROW, 'tx-link') + '</dd></div>' : '');
 
   syncRowTo(i);
 
   fillCaseMedia(p, i);
   function row(k, v) { return '<div class="f"><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>'; }
+}
+
+var VT = typeof document.startViewTransition === 'function';
+var MORPH = 'case-shot';
+
+function inView(el) {
+  var r = el.getBoundingClientRect();
+  return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+}
+function waitFor(p, ms) {
+  return Promise.race([p, new Promise(function (r) { setTimeout(r, ms); })]);
+}
+
+function caseMorph(card, i) {
+  var shot = card && card.querySelector('.shot');
+  if (REDUCED || !VT || !shot || !inView(shot) || document.visibilityState !== 'visible') { openCase(i); return; }
+  shot.style.viewTransitionName = MORPH;
+  root.classList.add('case-vt');
+  var t = document.startViewTransition(function () {
+    shot.style.viewTransitionName = '';
+    openCase(i);
+    C.media.style.viewTransitionName = MORPH;
+    var im = C.media.querySelector('img');
+    if (!im && caseVid && caseVid.poster) { im = new Image(); im.src = caseVid.poster; }
+    return (im && im.decode) ? waitFor(im.decode().catch(function () {}), 320) : null;
+  });
+  t.finished.then(clean, clean);
+  function clean() { C.media.style.viewTransitionName = ''; root.classList.remove('case-vt'); }
+}
+
+function caseUnmorph() {
+  var card = cards[cIdx], shot = card && card.querySelector('.shot');
+  if (!caseEl.classList.contains('open')) return;
+  if (REDUCED || !VT || !shot || document.visibilityState !== 'visible') { closeCase(); return; }
+  var r = shot.getBoundingClientRect();
+  if (!(r.width > 0) || r.bottom < 0 || r.top > window.innerHeight) { closeCase(); return; }
+  C.media.style.viewTransitionName = MORPH;
+  root.classList.add('case-vt');
+  var t = document.startViewTransition(function () {
+    C.media.style.viewTransitionName = '';
+    closeCase();
+    shot.style.viewTransitionName = MORPH;
+  });
+  t.finished.then(clean, clean);
+  function clean() { shot.style.viewTransitionName = ''; root.classList.remove('case-vt'); }
 }
 
 var caseVid = null, caseWants = false;
@@ -1171,7 +1418,7 @@ function fillCaseMedia(p, i) {
 
   if (!m.caseVideo) {
     C.media.innerHTML = m.still
-      ? '<img src="' + esc(safeHref(m.still)) + '" alt="' + esc(p.title) + ' \u2014 interface study" loading="lazy">'
+      ? pictureHTML(m.still, p.title + ' \u2014 interface study', '100vw', ' decoding="async"')
       : '<div class="ph"><span class="mono cap">Shown on request</span></div>';
     return;
   }
@@ -1319,13 +1566,13 @@ function closeCase(src) {
   if (caseVid && !caseVid.paused) caseVid.pause();
   syncShots();
 }
-$('caseX').addEventListener('click', function () { closeCase(); });
+$('caseX').addEventListener('click', function () { caseUnmorph(); });
 $('casePrev').addEventListener('click', function () { pageCase(-1); });
 $('caseNext').addEventListener('click', function () { pageCase(1); });
 document.addEventListener('keydown', function (e) {
   if (!caseEl.classList.contains('open')) return;
   if (caseFullEl()) return;
-  if (e.key === 'Escape') closeCase();
+  if (e.key === 'Escape') caseUnmorph();
   else if (e.key === 'ArrowLeft') pageCase(-1);
   else if (e.key === 'ArrowRight') pageCase(1);
 });
@@ -1589,10 +1836,30 @@ function enterRoom(i) {
   Array.prototype.forEach.call(document.querySelectorAll('.nav-link, .sheet-nav a'), function (a) {
     a.setAttribute('aria-current', String(a.dataset.nav === nav && nav !== ''));
   });
+  syncNavRule();
 
   syncAddress(i);
 }
 
+var navRule = $('navRule');
+function syncNavRule(snap) {
+  if (!navRule) return;
+  var pill = navRule.parentNode;
+  var a = pill.querySelector('.nav-link[aria-current="true"]');
+  if (!a || !a.offsetWidth) { navRule.classList.remove('on'); return; }
+  var cs = getComputedStyle(a);
+  var pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
+  var x = a.offsetLeft + pl, w = Math.max(0, a.offsetWidth - pl - pr), y = a.offsetTop + a.offsetHeight - 2;
+  var jump = snap || !navRule.classList.contains('on');
+  if (jump) navRule.classList.add('snap');
+  navRule.style.setProperty('--rx', x.toFixed(1) + 'px');
+  navRule.style.setProperty('--ry', y.toFixed(1) + 'px');
+  navRule.style.setProperty('--rw', w.toFixed(1) + 'px');
+  if (jump) { void navRule.offsetWidth; navRule.classList.remove('snap'); }
+  navRule.classList.add('on');
+}
+
+var REVEAL_SNAP = 0.18, REVEAL_FLOW = 0.10;
 var tick = null, vis = [];
 function onScroll() {
   if (root.classList.contains('intro-locked')) return;
@@ -1611,8 +1878,8 @@ function onScroll() {
     }
     enterRoom(i);
     for (k = 0; k < n; k++) {
-      if (snapped) { screens[k].classList.toggle('live', Math.abs(k - i) <= 1); continue; }
-      if (vis[k] > Math.min(hts[k] || 0, vh) * 0.10) screens[k].classList.add('live');
+      if (vis[k] > Math.min(hts[k] || 0, vh) * (snapped ? REVEAL_SNAP : REVEAL_FLOW)) screens[k].classList.add('live');
+      else if (snapped && Math.abs(k - i) > 1 && vis[k] <= 0) screens[k].classList.remove('live');
     }
     navEl.classList.toggle('stuck', y > 40);
   });
@@ -1651,13 +1918,43 @@ function backplateAt(p) {
   if (Math.abs(b - backB) > 0.35)  { backB = b; backEl.style.setProperty('--back-blur', b.toFixed(1) + 'px'); }
 }
 
+function bezier(x1, y1, x2, y2) {
+  var cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+  var cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  function sx(t) { return ((ax * t + bx) * t + cx) * t; }
+  function sy(t) { return ((ay * t + by) * t + cy) * t; }
+  function dx(t) { return (3 * ax * t + 2 * bx) * t + cx; }
+  return function (x) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    var t = x, i, d, s;
+    for (i = 0; i < 6; i++) {
+      d = sx(t) - x;
+      if (Math.abs(d) < 1e-5) return sy(t);
+      s = dx(t);
+      if (Math.abs(s) < 1e-6) break;
+      t -= d / s;
+    }
+    var lo = 0, hi = 1;
+    t = x;
+    for (i = 0; i < 24; i++) {
+      d = sx(t);
+      if (Math.abs(d - x) < 1e-5) break;
+      if (d < x) lo = t; else hi = t;
+      t = (lo + hi) / 2;
+    }
+    return sy(t);
+  };
+}
+
 var SETTLE = (function () {
-  var IDLE_WHEEL = 460, GLIDE = 780, CARRY = 0.085;
-  var quiet = null, raf = 0, from = 0, dest = 0, t0 = 0;
+  var IDLE_WHEEL = 160, CARRY = 0.085;
+  var GLIDE_MIN = 360, GLIDE_MAX = 760, GLIDE_PX = 0.45;
+  var quiet = null, raf = 0, from = 0, dest = 0, t0 = 0, glide = GLIDE_MAX, destRoom = -1;
   var dir = 0, lastY = 0, suspendUntil = 0, touching = false;
   var coastRaf = 0, coastY = 0, coastStill = 0;
 
-  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  var ease = bezier(0.45, 0.05, 0.16, 1);
   function maxScroll() {
 
     var d = document.documentElement;
@@ -1665,11 +1962,36 @@ var SETTLE = (function () {
   }
   function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
 
+  var pass = null;
+  function passage() {
+    if (pass) return pass;
+    var a = -1, b = -1, i;
+    for (i = 0; i < screens.length; i++) {
+      if (!screens[i].classList.contains('show')) continue;
+      if (a < 0) a = i;
+      b = i;
+    }
+    pass = (a > 0 && b + 1 < screens.length) ? { from: a - 1, to: b + 1 } : { from: -1, to: -1 };
+    return pass;
+  }
+  function inPassage() {
+    var s = passage();
+    if (s.from < 0 || !tops.length) return false;
+    var y = window.scrollY, edge = vhRef * CARRY;
+    return y > tops[s.from] + edge && y < tops[s.to] - edge;
+  }
+
   function targetRoom() {
-    var p = deckPos(), i = Math.floor(p), f = p - i, n = tops.length;
-    if (dir > 0) return clamp(f > CARRY ? i + 1 : i, 0, n - 1);
-    if (dir < 0) return clamp(f < 1 - CARRY ? i : i + 1, 0, n - 1);
-    return clamp(Math.round(p), 0, n - 1);
+    var p = deckPos(), i = Math.floor(p), f = p - i, n = tops.length, r;
+    if (dir > 0) r = clamp(f > CARRY ? i + 1 : i, 0, n - 1);
+    else if (dir < 0) r = clamp(f < 1 - CARRY ? i : i + 1, 0, n - 1);
+    else r = clamp(Math.round(p), 0, n - 1);
+    var s = passage();
+    if (s.from >= 0 && r > s.from && r < s.to) {
+      var y = window.scrollY;
+      r = (y - tops[s.from] < tops[s.to] - y) ? s.from : s.to;
+    }
+    return r;
   }
 
   function insideTall() {
@@ -1684,24 +2006,51 @@ var SETTLE = (function () {
   }
 
   function step(now) {
-    var t = clamp((now - t0) / GLIDE, 0, 1);
-    var y = from + (dest - from) * easeOut(t);
+    var t = clamp((now - t0) / glide, 0, 1);
+    var y = from + (dest - from) * ease(t);
     window.scrollTo(0, y);
     var got = window.scrollY;
-    if (t > 0.06 && Math.abs(got - y) > 24) { raf = 0; dir = 0; lastY = got; return; }
+    if (t > 0.06 && Math.abs(got - y) > 24) { raf = 0; dir = 0; destRoom = -1; lastY = got; return; }
     lastY = got;
-    if (t < 1) { raf = requestAnimationFrame(step); } else { raf = 0; dir = 0; }
+    if (t < 1) { raf = requestAnimationFrame(step); } else { raf = 0; dir = 0; destRoom = -1; }
+  }
+
+  function glideTo(y, room) {
+    var at = window.scrollY;
+    dest = clamp(y, 0, maxScroll());
+    if (Math.abs(dest - at) < 2) { dir = 0; destRoom = -1; return; }
+    from = at; t0 = performance.now(); destRoom = room;
+    glide = clamp(GLIDE_MIN + Math.abs(dest - from) * GLIDE_PX, GLIDE_MIN, GLIDE_MAX);
+    stop(); raf = requestAnimationFrame(step);
   }
 
   function settle() {
     quiet = null;
     if (touching || performance.now() < suspendUntil || !tops.length) return;
-    if (insideTall()) { dir = 0; return; }
-    var y = window.scrollY;
-    dest = clamp(tops[targetRoom()], 0, maxScroll());
-    if (Math.abs(dest - y) < 2) { dir = 0; return; }
-    from = y; t0 = performance.now();
-    stop(); raf = requestAnimationFrame(step);
+    if (insideTall() || inPassage()) { dir = 0; return; }
+    var r = targetRoom();
+    glideTo(tops[r], r);
+  }
+
+  function page(d) {
+    if (!tops.length || performance.now() < suspendUntil) return false;
+    var y = window.scrollY, vh = vhRef, n = tops.length, c = 0, i;
+    for (i = 0; i < n; i++) if (tops[i] <= y + 2) c = i;
+    var h = hts[c] || 0;
+    if (h > vh + 8) {
+      if (d > 0 && y < tops[c] + h - vh - 8) return false;
+      if (d < 0 && y > tops[c] + 8) return false;
+    }
+    var r = d > 0 ? c + 1 : (y > tops[c] + 8 ? c : c - 1);
+    if (raf && destRoom >= 0 && (dest - from) * d > 0) r = destRoom + d;
+    r = clamp(r, 0, n - 1);
+    var y1 = tops[r];
+    if (d < 0 && r < c && (hts[r] || 0) > vh + 8) y1 = tops[r] + hts[r] - vh;
+    clearTimeout(quiet); quiet = null;
+    if (coastRaf) { cancelAnimationFrame(coastRaf); coastRaf = 0; }
+    dir = d;
+    glideTo(y1, r);
+    return true;
   }
 
   function coast() {
@@ -1720,9 +2069,16 @@ var SETTLE = (function () {
   function poke(d) {
     if (performance.now() < suspendUntil) return;
     if (d) dir = d;
-    stop();
+    stop(); destRoom = -1;
     clearTimeout(quiet);
-    quiet = setTimeout(settle, touching ? 100000 : IDLE_WHEEL);
+    if (coastRaf) { cancelAnimationFrame(coastRaf); coastRaf = 0; }
+    if (!touching) quiet = setTimeout(watchCoast, IDLE_WHEEL);
+  }
+
+  function typing(t, k) {
+    if (!t || !t.closest) return false;
+    if (t.closest('input, textarea, select, [contenteditable], [role="menu"], [role="radiogroup"]')) return true;
+    return k === ' ' && !!t.closest('button, [role="button"]');
   }
 
   if (!REDUCED) {
@@ -1745,10 +2101,17 @@ var SETTLE = (function () {
     }, { passive: true });
 
     window.addEventListener('keydown', function (e) {
-      var k = e.key;
-      if (k === 'ArrowDown' || k === 'PageDown' || k === ' ') poke(1);
-      else if (k === 'ArrowUp' || k === 'PageUp') poke(-1);
-    }, { passive: true });
+      var k = e.key, d = 0;
+      if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) d = 1;
+      else if (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) d = -1;
+      if (!d || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (typing(e.target, k)) return;
+      if (root.classList.contains('locked') || root.classList.contains('cons-open') ||
+          root.classList.contains('intro-locked')) return;
+      if (e.repeat && raf) { e.preventDefault(); return; }
+      if (page(d)) { e.preventDefault(); return; }
+      poke(d);
+    });
   }
 
   return {
@@ -2162,6 +2525,24 @@ function syncPortrait() {
   }
 }
 
+var LANE_REF = { w: 0.255, mid: 0.5185 }, laneKey = null;
+function syncStudioLane() {
+  if (!(window.ENG && ENG.KEY)) return;
+  var i = screens.indexOf($('studio')), K = ENG.KEY[i];
+  if (!K) return;
+  if (!laneKey) laneKey = { fill: K.fill, px: K.px };
+  K.fill = laneKey.fill; K.px = laneKey.px;
+  var grid = document.querySelector('.studio-grid');
+  if (!grid || STACKED.matches) return;
+  var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').map(parseFloat);
+  var W = stageBox().w;
+  if (cols.length < 3 || !(cols[1] > 0) || !(W > 0)) return;
+  var laneW = cols[1], laneMid = grid.getBoundingClientRect().left + cols[0] + laneW / 2;
+  var k = laneW / (LANE_REF.w * W);
+  K.fill = laneKey.fill * k;
+  K.px = (laneMid + (laneKey.px + 0.5 - LANE_REF.mid) * W * k - W / 2) / W;
+}
+
 function splitInto(el, mode) {
   if (!el || el.dataset.split === 'done') return;
   var txt = el.textContent;
@@ -2284,9 +2665,49 @@ if (burger && sheetEl) {
 
 $('toTop').addEventListener('click', function () { goTo(screens[0]); });
 
+function copyText(s) {
+  function legacy() {
+    var ta = document.createElement('textarea'), ok = false;
+    ta.value = s; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(s).then(function () { return true; }, function () { return legacy(); });
+  }
+  return Promise.resolve(legacy());
+}
+
+function initCopyMail() {
+  var b = $('emailCopy');
+  if (!b) return;
+  var label = b.querySelector('.email-copy-t'), timer = null;
+  b.addEventListener('click', function () {
+    var ct = COPY.site.contact || {}, addr = String(ct.email || '').trim();
+    if (!addr) return;
+    copyText(addr).then(function (ok) {
+      if (!ok) {
+        var mail = document.querySelector('.contact .email'), sel = window.getSelection && window.getSelection();
+        if (mail && sel) { var rg = document.createRange(); rg.selectNodeContents(mail); sel.removeAllRanges(); sel.addRange(rg); }
+      }
+      b.classList.add('done');
+      label.textContent = ok ? 'Copied' : 'Selected';
+      clearTimeout(timer);
+      timer = setTimeout(function () { b.classList.remove('done'); label.textContent = 'Copy'; }, 2200);
+    });
+  });
+}
+
 var THEMES = { blue: '#07264c', green: '#092c2a', wax: '#ece6d6' };
 
 var INK_NAMES = { blue: 'Blue', green: 'Green', wax: 'Wax' };
+
+var ICONS = { blue: './assets/icons/favicon-blue.svg', green: './assets/icons/favicon.svg', wax: './assets/icons/favicon-wax.svg' };
+var INK_MS = 720;
 
 function setTheme(k) {
   if (!THEMES[k]) return;
@@ -2298,8 +2719,29 @@ function setTheme(k) {
   if (Portrait) Portrait.redraw();
   var m = document.querySelector('meta[name="theme-color"]');
   if (m) m.setAttribute('content', THEMES[k]);
+  var ic = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+  if (ic && ICONS[k] && ic.getAttribute('href') !== ICONS[k]) ic.setAttribute('href', ICONS[k]);
 
   try { localStorage.setItem('stylos-ink', k); } catch (err) {}
+}
+
+function inkReveal(k, from) {
+  if (!THEMES[k]) return;
+  if (k === currentTheme() || REDUCED || !VT || document.visibilityState !== 'visible') { setTheme(k); return; }
+  var r = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
+  var W = window.innerWidth, H = window.innerHeight;
+  var x = (r && r.width) ? r.left + r.width / 2 : W / 2;
+  var y = (r && r.height) ? r.top + r.height / 2 : H / 2;
+  var far = Math.ceil(Math.hypot(Math.max(x, W - x), Math.max(y, H - y)));
+  root.classList.add('ink-vt');
+  var t = document.startViewTransition(function () { setTheme(k); });
+  t.ready.then(function () {
+    root.animate(
+      { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + far + 'px at ' + x + 'px ' + y + 'px)'] },
+      { duration: INK_MS, easing: 'cubic-bezier(.45,.05,.16,1)', pseudoElement: '::view-transition-new(root)' });
+  }, function () {});
+  t.finished.then(done, done);
+  function done() { root.classList.remove('ink-vt'); }
 }
 function currentTheme() {
   return root.classList.contains('t-wax') ? 'wax'
@@ -2364,7 +2806,7 @@ if (inkBtn && inkMenu) {
 document.addEventListener('click', function (e) {
   var b = e.target.closest ? e.target.closest('[data-theme]') : null;
   if (b && b.dataset.theme && THEMES[b.dataset.theme]) {
-    setTheme(b.dataset.theme);
+    inkReveal(b.dataset.theme, b.querySelector('.ink-chip') || b);
     if (inkOpen) { setInkMenu(false); if (inkBtn) inkBtn.focus({ preventScroll: true }); }
     return;
   }
@@ -2402,25 +2844,27 @@ if (!REDUCED && window.matchMedia('(pointer: fine)').matches) {
   }, { passive: true });
 }
 
-var rzT = null, rzW = window.innerWidth, rzH = window.innerHeight;
+var rzT = null, rzW = window.innerWidth, rzH = window.innerHeight, rzFull = false;
 var CHROME_BAND = 180;
 
 window.addEventListener('resize', function () {
   var w = window.innerWidth, h = window.innerHeight;
-  if (w === rzW && Math.abs(h - rzH) <= CHROME_BAND) {
+  if (!rzFull && w === rzW && Math.abs(h - rzH) <= CHROME_BAND) {
     rzH = h;
     clearTimeout(rzT);
     rzT = setTimeout(function () { measure(); onScroll(); }, 160);
     return;
   }
-  rzW = w; rzH = h;
+  rzW = w; rzH = h; rzFull = true;
   clearTimeout(rzT);
   rzT = setTimeout(function () {
+    rzFull = false;
 
     var mid = root.classList.contains('intro-locked');
     if (mid && window.FIGURE && window.FIGURE.resume) window.FIGURE.resume();
 
     syncLanding();
+    syncStudioLane();
     registerStylusSoon(0, mid ? function () {
       if (window.FIGURE && window.FIGURE.pause) window.FIGURE.pause();
     } : null);
@@ -2433,6 +2877,7 @@ window.addEventListener('resize', function () {
     setWorks(wIdx, 'resize');
 
     watchMid();
+    syncNavRule(true);
   }, 200);
 });
 
@@ -2445,26 +2890,43 @@ var consLastFocus = null;
 
 var BLOCK_CLASSES = ['', 'aside', 'hand-over', 'hand-over aside'];
 
+var PROSE_HINT = 'Links: paste an address as it is (https://…), or select words and press Link. Bold: select and press Bold.';
+
 var FIELD_META = {
-  slug:  { mono: true,  hint: 'The public address. Changing it breaks any link already sent.' },
-  img:   { mono: true,  pick: 'still',
-           hint: 'A URL, or a file already in assets/. Nothing is uploaded here — see the note in section 7. '
-               + 'This is the screenshot: the case masthead, and the poster under any preview that gives none.' },
-  video: { mono: true,  pick: 'video',
-           hint: 'An MP4 for the row plate — the short cut. It plays silent and looped while this project is '
-               + 'the one in hand, and holds on its poster otherwise. Leave it empty and the plate keeps the screenshot.' },
-  videoPoster: { mono: true, pick: 'still',
-           hint: 'The row plate at rest. Use the cut\u2019s own first frame so the loop starts without a jump. '
-               + 'Falls back to the screenshot.' },
-  caseVideo: { mono: true, pick: 'video',
-           hint: 'An MP4 for the case masthead — the longer cut, at its own width. Falls back to the row video.' },
-  casePoster: { mono: true, pick: 'still',
-           hint: 'The case masthead at rest. Falls back to the row poster, then the screenshot.' },
-  href:  { mono: true },
-  cls:   { choose: BLOCK_CLASSES }
+  slug:     { mono: true,  hint: 'The public address. Changing it breaks any link already sent.' },
+  img:      { picker: true },
+  video:    { mono: true, pick: 'video', label: 'Row video',
+              hint: 'An MP4 for the row plate — the short cut, silent. It rests on its poster and plays while the plate is pointed at or in hand. Leave it empty and the plate keeps the image.' },
+  videoPoster: { mono: true, pick: 'still', label: 'Row poster',
+              hint: 'The row plate at rest. Use the cut\u2019s own first frame so the loop starts without a jump. Falls back to the image.' },
+  caseVideo: { mono: true, pick: 'video', label: 'Case video',
+              hint: 'An MP4 for the case masthead — the longer cut, at its own ratio. Falls back to the row video.' },
+  casePoster: { mono: true, pick: 'still', label: 'Case poster',
+              hint: 'The case masthead at rest. Falls back to the row poster, then the image.' },
+  href:     { mono: true },
+  cls:      { choose: BLOCK_CLASSES },
+  live:     { mono: true, label: 'Live site',
+              hint: 'The address of the live website, with https://. When it is filled in, the case study shows “Visit the live site”. Leave it empty while a site is not public.' },
+  quote:    { prose: true, hint: 'A sentence from the client, in their words and with their agreement. Leave it empty and nothing is shown.' },
+  quoteBy:  { label: 'Quote by', hint: 'How the person is named under the quote, e.g. “Principal investigator, University of Vienna”.' },
+  body:     { prose: true },
+  lede:     { prose: true },
+  t:        { prose: true },
+  p:        { prose: true },
+  desc:     { prose: true },
+  longText: { prose: true },
+  note:     { prose: true }
 };
 
 var FIELD_LOCKED = { id: 1, order: 1, __k: 1 };
+
+var ARRAY_TEMPLATES = {
+  sections: function () { return { h: '', p: [''] }; },
+  steps:    function () { return { n: '', h: '', p: '' }; },
+  creds:    function () { return { b: '', v: '' }; },
+  columns:  function () { return { h: '', lines: [''] }; },
+  links:    function () { return { label: '', href: '' }; }
+};
 
 function consClone(v) {
   if (Array.isArray(v)) return v.map(consClone);
@@ -2571,23 +3033,17 @@ function consRender() {
   if (consSel.kind === 'works') consWorkTools(host);
   if (consSel.kind === 'rooms') {
     host.appendChild(consEl_('p', 'cons-note',
-      'Room copy only. Which rooms exist, and the order they are read in, is the deck — see section 7 in the script.'));
+      'Room copy only. Which rooms exist, and the order they are read in, is the deck — a change to index.html, not a document.'));
   }
+  if (consSel.kind === 'site' && consSel.id === 'meta') {
+    host.appendChild(consEl_('p', 'cons-note',
+      'The browser tab’s title and the description search engines read. Link previews on Facebook, WhatsApp and LinkedIn do not read this document: they read the og: tags in index.html, which change only when the site is deployed.'));
+  }
+  if (consSel.kind !== 'site') host.appendChild(consEl_('p', 'cons-note', PROSE_HINT));
 
-  consKeys(doc).forEach(function (k) {
+  Object.keys(doc).forEach(function (k) {
     consField(host, doc, k, k);
   });
-}
-
-function consKeys(doc) {
-  var ks = Object.keys(doc);
-  if (consSel.kind !== 'works') return ks;
-  var media = MEDIA_KEYS.filter(function (k) { return ks.indexOf(k) >= 0; });
-  if (!media.length) return ks;
-  var rest = ks.filter(function (k) { return MEDIA_KEYS.indexOf(k) < 0; });
-  var at = rest.indexOf('sections');
-  if (at < 0) at = rest.length;
-  return rest.slice(0, at).concat(media, rest.slice(at));
 }
 
 function consEl_(tag, cls, text) {
@@ -2602,14 +3058,29 @@ function consField(host, obj, key, label) {
   if (FIELD_LOCKED[key]) return;
   if (Array.isArray(v)) return consArray(host, obj, key, label);
   if (v && typeof v === 'object') return consObject(host, v, label);
+  if ((FIELD_META[key] || {}).picker) return consImage(host, obj, key);
   return consScalar(host, obj, key, label);
 }
 
-function consScalar(host, obj, key, label) {
-  var meta = FIELD_META[key] || {};
+var consUid = 0;
+
+function consScalar(host, obj, key, label, ctx) {
+  var meta = (typeof key === 'string' && FIELD_META[key]) || (ctx && FIELD_META[ctx]) || {};
   var wrap = consEl_('div', 'cons-field');
-  var lab = consEl_('label', 'cons-lab', consLabel(label));
-  wrap.appendChild(lab);
+  var lab = consEl_('label', 'cons-lab', meta.label || consLabel(label));
+  var fid = 'cf-' + (++consUid);
+  lab.setAttribute('for', fid);
+  if (meta.prose) {
+    var head = consEl_('div', 'cons-lab-row');
+    head.appendChild(lab);
+    var tools = consEl_('span', 'cons-tools');
+    tools.appendChild(consTool('Link', 'Make the selected words a link, or insert an address', function () { consWrap(node, 'link'); }));
+    tools.appendChild(consTool('Bold', 'Make the selected words bold', function () { consWrap(node, 'bold'); }));
+    head.appendChild(tools);
+    wrap.appendChild(head);
+  } else {
+    wrap.appendChild(lab);
+  }
 
   var v = obj[key] == null ? '' : String(obj[key]);
   var node;
@@ -2647,7 +3118,8 @@ function consScalar(host, obj, key, label) {
       }
     }
   }
-  lab.appendChild(node);
+  node.id = fid;
+  if (meta.prose) wrap.appendChild(node); else lab.appendChild(node);
   node.addEventListener('input', function () {
     obj[key] = node.value;
     consMark(true);
@@ -2730,7 +3202,7 @@ function consArray(host, obj, key, label) {
       } else if (Array.isArray(item)) {
         consArray(row, arr, i, 'items');
       } else {
-        consScalar(row, arr, i, '');
+        consScalar(row, arr, i, '', key);
       }
       list.appendChild(row);
     });
@@ -2740,8 +3212,8 @@ function consArray(host, obj, key, label) {
   var add = consEl_('button', 'cons-add', '+ Add ' + consLabel(label).toLowerCase().replace(/s$/, ''));
   add.type = 'button';
   add.addEventListener('click', function () {
-
-    arr.push(arr.length ? consBlankLike(arr[0]) : '');
+    var make = ARRAY_TEMPLATES[key];
+    arr.push(arr.length ? consBlankLike(arr[0]) : (make ? make() : ''));
     consMark(true); redraw();
     wrap.firstChild.textContent = consLabel(label) + '  (' + arr.length + ')';
   });
@@ -2754,6 +3226,119 @@ function consMini(glyph, title, fn, extra) {
   b.type = 'button'; b.title = title; b.setAttribute('aria-label', title);
   b.addEventListener('click', fn);
   return b;
+}
+
+function consTool(text, title, fn) {
+  var b = consEl_('button', 'cons-tool', text);
+  b.type = 'button'; b.title = title;
+  b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  b.addEventListener('click', fn);
+  return b;
+}
+
+function consWrap(node, kind) {
+  var v = node.value, s = node.selectionStart || 0, e = node.selectionEnd || 0;
+  var sel = v.slice(s, e), a = s, z = e, ins;
+  if (kind === 'bold') {
+    if (!sel.trim()) { window.alert('Select the words to make bold first.'); node.focus(); return; }
+    ins = '{b|' + sel + '}';
+  } else {
+    var bare = sel.replace(/^\{b\|/, '').replace(/\}$/, '');
+    var guess = /^(https?:\/\/|www\.|mailto:)/i.test(sel.trim()) ? sel.trim() : 'https://';
+    var url = window.prompt(sel.trim() ? 'Link “' + bare + '” to this address:' : 'Address to insert:', guess);
+    if (url == null) { node.focus(); return; }
+    url = url.trim();
+    if (!url || url === 'https://') { node.focus(); return; }
+    if (!/^(https?:\/\/|mailto:|#|\/|\.\.?\/)/i.test(url)) {
+      url = /@/.test(url) && !/\//.test(url) ? 'mailto:' + url : 'https://' + url.replace(/^\/+/, '');
+    }
+    var before = v.slice(Math.max(0, s - 3), s), after = v.charAt(e);
+    if (before === '{b|' && (after === '}' || after === '|')) {
+      a = s - 3;
+      z = after === '}' ? e + 1 : v.indexOf('}', e) + 1;
+      if (z <= e) z = e;
+      ins = '{b|' + sel + '|' + url + '}';
+    } else if (/^\{b\|[^{}|]*\}$/.test(sel)) {
+      ins = '{b|' + bare + '|' + url + '}';
+    } else if (!sel.trim() || sel.trim() === url) {
+      ins = url;
+    } else {
+      ins = '{link|' + sel + '|' + url + '}';
+    }
+  }
+  node.value = v.slice(0, a) + ins + v.slice(z);
+  node.dispatchEvent(new Event('input', { bubbles: true }));
+  node.focus();
+  var c = a + ins.length;
+  try { node.setSelectionRange(c, c); } catch (err) {}
+}
+
+function consImage(host, obj, key) {
+  var wrap = consEl_('div', 'cons-field');
+  var fid = 'cf-' + (++consUid);
+  var lab = consEl_('label', 'cons-lab', 'Image');
+  lab.setAttribute('for', fid);
+  wrap.appendChild(lab);
+
+  var grid = consEl_('div', 'cons-pics');
+  grid.setAttribute('role', 'group');
+  grid.setAttribute('aria-label', 'Images on the site');
+  var input = document.createElement('input');
+  input.type = 'text'; input.id = fid; input.className = 'cons-in cons-code';
+  input.value = obj[key] == null ? '' : String(obj[key]);
+  input.placeholder = 'or paste the address of an image';
+
+  var names = Object.keys(IMAGES).sort(function (a, b) {
+    return String(IMAGES[b].added || '').localeCompare(String(IMAGES[a].added || ''));
+  });
+  var newest = names.length ? String(IMAGES[names[0]].added || '') : '';
+  var tiles = [];
+
+  function current() {
+    var li = localImage(obj[key]);
+    if (li) return li.name;
+    return String(obj[key] || '').trim() ? '' : '-none-';
+  }
+  function mark() {
+    var c = current();
+    tiles.forEach(function (t) { t.setAttribute('aria-pressed', String(t.dataset.name === c)); });
+  }
+  function tile(name) {
+    var b = consEl_('button', 'cons-pic');
+    b.type = 'button';
+    b.dataset.name = name;
+    if (name === '-none-') {
+      b.appendChild(consEl_('span', 'cons-pic-none', 'Shown on request'));
+      b.appendChild(consEl_('span', 'cons-pic-t', 'No image'));
+    } else {
+      var e = IMAGES[name], im = document.createElement('img');
+      im.src = imagePath(name, e.widths[0], 'webp'); im.alt = ''; im.loading = 'lazy';
+      b.appendChild(im);
+      b.appendChild(consEl_('span', 'cons-pic-t', name + (newest && e.added === newest && names.length > 1 ? '  ·  new' : '')));
+      b.title = name + '  ·  ' + e.w + ' × ' + e.h;
+    }
+    b.addEventListener('click', function () {
+      obj[key] = name === '-none-' ? '' : imagePath(name, IMAGES[name].fallback, 'webp');
+      consMediaSync();
+      input.value = obj[key];
+      consMark(true);
+      mark();
+    });
+    tiles.push(b);
+    grid.appendChild(b);
+  }
+  names.forEach(tile);
+  tile('-none-');
+  mark();
+
+  input.addEventListener('input', function () { obj[key] = input.value; consMark(true); mark(); consMediaSync(); });
+  wrap.appendChild(grid);
+  wrap.appendChild(input);
+  wrap.appendChild(consEl_('span', 'cons-hint',
+    'Pick one of the images on the site, or paste the address of one. The picker lists the images in assets/images/projects: '
+    + 'to add a new one, run tools/add-image.py (how is at the top of that file) and deploy, or ask Claude to add it.'));
+  host.appendChild(wrap);
+  return wrap;
 }
 
 function consWorkTools(host) {
@@ -2829,8 +3414,8 @@ function consTail(u) {
 
 function consAddWork() {
 
-  var w = P.length ? consBlankLike(P[0]) : { roman: '', cat: '', status: '', slug: '', title: '', client: '', desc: '', longText: '', scope: '', register: '', sections: [], img: '' };
-  normWork(w);
+  var w = P.length ? consBlankLike(P[0]) : normWork({});
+  delete w.id; delete w.order;
   w.title = 'Untitled project';
   w.roman = consRoman(P.length + 1);
   w.__k = 'new-' + Date.now();
@@ -2875,6 +3460,7 @@ function consApply() {
   buildHit();
   setWorks(Math.min(wIdx, Math.max(0, P.length - 1)), 'console');
   onScroll();
+  syncNavRule(true);
   auditFit();
   consMark(false);
   consRailBuild();
@@ -3068,6 +3654,7 @@ function initialise() {
   syncPortrait();
   Portrait = dressPortrait();
   syncLanding();
+  syncStudioLane();
 
   var cod = $('plateCod');
   if (cod && cod.getAttribute('src')) {
@@ -3085,6 +3672,8 @@ function initialise() {
   watchWorks();
   auditFit();
   initConsole();
+  initCopyMail();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { syncNavRule(true); });
 
   if (window.FIGURE) {
     window.FIGURE.init();

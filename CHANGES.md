@@ -1,4 +1,300 @@
-# Gallery tweaks — 2026-11-26
+# Revision 18 — 2026-12-17
+
+Built from `../refactored-17/`, which is untouched beside it, with the promo-recording
+work of 26–27 November (`project gallery_tweaks/`) carried onto it. The production files
+stay free of comments, as the refactor's QA contract requires; the reasoning that would
+have been a comment — why a number is what it is, what the old one got wrong, the one
+knob to reach for — is here.
+
+**What was asked:** check every detail of the `stylos_tweaks` preview — design,
+typography, UI and UX — against stylos.uk, starting from two things noticed there: the
+project links (Festivals & Society's address, highlighted as a link on stylos.uk) were
+gone, and the text reveals did not seem to play when the page was scrolled, only when a
+room was reached from the header. Then: decide what the row's previews should do, since
+only Aphrodisias moved on arrival — the suggestion was to wake them on hover. And:
+**change nothing at stylos.uk or in its Firebase backend.**
+
+**The one fact that shaped the answer.** The differences were not a list of small
+regressions to be patched one by one. `stylos_tweaks` was built from
+`refactoring/production/`, which predates revisions 16 and 17, and stylos.uk serves
+revision 17 byte for byte (checked file by file on 17 December: all thirteen served files
+identical). Every detail the preview had lost was a detail 16 or 17 added. So the fix
+was the one `docs/OPEN-ITEMS.md` A18 had already named: carry the recording work onto
+17. This revision is that port, plus the two things found in 17 itself.
+
+Nothing written to Firestore. `FB_ENABLED` stays `false`; the build reads nothing from
+the database and its Publish cannot reach it.
+
+---
+
+## 1 · The port — A18, closed
+
+**Method: a three-way merge, file by file.** The common ancestor is exact, not
+approximate: `refactoring/production/` and `pre-final tweaks/refactored/` are the same
+files (MD5-identical), and both 17's line and the recordings descend from it. So each
+file was merged with `git merge-file`, revision 17 as *ours*, the recordings as *theirs*.
+The stylesheet and `firebase.js` merged clean. `index.html` had three conflicts and
+`app.js` nine; every one was resolved by hand, and the rule was the same throughout —
+**where 17 and the recordings did the same job differently, 17's way was kept and the
+recordings were laid on it**, because 17 is what stylos.uk is.
+
+What that meant in each place:
+
+| conflict | kept | why |
+|---|---|---|
+| the CSP | the recordings' line | it is 17's line plus `media-src` — video has its own fetch directive |
+| `og:` and `twitter:` tags | 17 | 17's preview image and description are the live ones; the recordings' block still pointed at a project screenshot |
+| the works header | the recordings' `.works-aside`, with 17's `data-copy-inline` on the note | the note can carry a link in 17; the aside holds the previews switch |
+| `applyRemote` | 17's `w.map(normWork)`, then the recordings' `applyLocalWorkAssets()` | 17 guarantees the whole shape of a work; the video map fills in after |
+| `normWork` | 17's (`WORK_FIELDS`), with the four media fields after `img` | one function, not two. The recordings had their own in-place `normWork`; two functions of one name in one file is the drift `CLAUDE.md` warns about at the scale of a line |
+| the row plate | the recordings' video plate, 17's `<picture>` for a still | a still now comes in AVIF and WebP at five widths, as on stylos.uk |
+| the case masthead | 17's card-to-case morph, the recordings' `fillCaseMedia` | the morph is 17's; the video masthead slots into it (below) |
+| Escape in a case | 17's `caseUnmorph()`, behind the recordings' full-screen guard | Escape in full screen must leave the case open; Escape outside it runs the morph back into the card |
+| `FIELD_META` | 17's, plus the four media fields | `img` keeps 17's picker over `js/images.js` |
+| `consAddWork` | 17 | 17's `normWork({})` already gives the new work every field |
+
+**Five things had to change on the way across**, because the two lines met:
+
+1. **`LOCAL_WORK_IMAGES` is gone again.** 17 had removed it in favour of `js/images.js`
+   and the `was` names there; the recordings had re-keyed it. Keeping it would have
+   forced `.png` paths that 17 deleted from the assets. `applyLocalWorkAssets()` now does
+   one thing — fills the four video fields by slug where a document leaves them empty —
+   and `localMedia()`, the Console's suggestion list, offers the files in `assets/videos/`.
+2. **A poster that falls back to the image names a file that exists.** `workMedia()`
+   passes every still through `stillSrc()`, which resolves a name in `js/images.js` to
+   its WebP — so a work read from Firestore, whose `img` still says
+   `…/sofia-sharomazova.png`, gets a real poster rather than a 404 behind its video.
+3. **The morph waits for the poster.** 17 gave the masthead image up to 320 ms to decode
+   before taking the new state, so a first open does not grow into an empty box. A video
+   masthead has no `<img>`; the same 320 ms is now spent decoding its poster instead.
+4. **The Console's media block sits where `WORK_FIELDS` puts it** — `Live site`, `Image`,
+   then *Row video*, *Row poster*, *Case video*, *Case poster*, then the prose. The
+   recordings had a `consKeys()` that moved the block to just before `sections`, which on
+   17's order would have pulled `Image` away from the fields it belongs with. It is
+   removed; the order is the data's. The four fields carry labels now, in 17's way, and
+   the image picker refreshes the *Row plate / Case masthead* line just as typing does.
+5. **The video hints say what the plate now does** — it plays while it is pointed at or
+   in hand (§3).
+
+**The seed.** The merge took 17's room copy, which 17 had synced verbatim from Firestore.
+Against a fresh read of stylos.uk on 17 December — Firestore has not been written since
+25 September — three things were brought into line with what the live site shows:
+
+- `practice.eyebrow` is **The name**, not 17's *Studio*; `studio.eyebrow` is **About
+  Stylos**. 17 changed the seed's two eyebrows to follow the nav, and said so, but
+  Firestore still holds the old two and Firestore wins on stylos.uk.
+- The name in the bio is `{link|…}`, as live, not 17's `{b|…|…}`.
+- `practice2` keeps live's empty paragraph and live's *(You already get to choose the
+  palette)*. The preview had *palette!* — an exclamation mark that live no longer has and
+  that the house style does not allow.
+
+The five spellings the preview corrected on 27 November are kept corrected — *data and
+insights*, *choices*, *objects and structures*, *Arik’s*, *Stylos’* and *their status*.
+They are still wrong in Firestore and are still A17, one Console edit each. One visible
+consequence: at 1280 × 720 *their status allows* wraps one line more than live's *its
+status allows*, and the works header sits 11 px lower there. At 1440 × 900 it is the same
+to the pixel.
+
+**What the port restores**, measured against stylos.uk in the same browser:
+
+- the live addresses in the case studies — Aphrodisias's `https://3DAph.classics.ox.ac.uk`
+  and Festivals & Society's `https://festivals-egypt.org` — are links again, with the
+  arrow, opening in a new tab; and the name in About links to the Oxford profile;
+- `live`, `quote` and `quoteBy` on every work, and the Console's Link and Bold buttons;
+- the card-to-case morph, the ink reveal from the chip, the sliding nav rule, the drawn
+  email line and its copy control, the favicon per ink, the shortened introduction, the
+  showroom as one passage, the preview image — everything in 17's `CHANGES.md`;
+- revision 16's eight fixes, among them the Android layout-viewport fix and the About
+  column on a large iMac.
+
+---
+
+## 2 · The reveals — on stylos.uk too
+
+**The report was right, and it was not the preview's fault.** On a desktop the reveals
+had already finished before a room scrolled into view, so a reader arriving by scroll saw
+text that was simply there. Reaching a room from the header showed them, which is what
+made it look like a scrolling bug.
+
+**The cause is one line of `onScroll`.** On a layout that snaps (wider than 900 px and
+taller than 600), a room was made `live` — which is what starts its reveals — when it was
+within one room of the current one:
+
+```js
+screens[k].classList.toggle('live', Math.abs(k - i) <= 1);
+```
+
+So the moment you settled in room *i*, room *i + 1* revealed, while it was a whole room
+below the fold. Measured in Chrome at 1440 × 900 with the wheel (100 px a notch, 110 ms
+apart), on stylos.uk itself: every room went `live` with its top **1,300 px** down — 400
+px below the bottom of the screen — and its eyebrow first came into view 0.8–1.2 s later,
+by when the cut, the wipe and the fade were all at their end values. A header jump lands
+on a room that was *not* next to the last one, which is why the reveals played that way
+and only that way. Phones were never affected: below 900 px a room goes `live` when 10%
+of it is on screen, and it does.
+
+The neighbour rule was presumably there so that a room sliding in during the settle's
+glide would not arrive blank. It bought that at the price of the reveal itself.
+
+**Now** every layout uses visibility, and the snapping layout keeps its one extra habit —
+a room is re-armed once it is two rooms away and wholly off screen, so it reveals again
+when you come back to it, as it did before from the header:
+
+```js
+if (vis[k] > Math.min(hts[k] || 0, vh) * (snapped ? REVEAL_SNAP : REVEAL_FLOW)) add 'live'
+else if (snapped && Math.abs(k - i) > 1 && vis[k] <= 0) remove 'live'
+```
+
+**The two numbers.** `REVEAL_FLOW` is 0.10, phones' existing value, unchanged because it
+was right. `REVEAL_SNAP` is **0.18**, solved by measurement rather than chosen. On a
+desktop a room is `min-height: 100svh` with its content centred, so its first line sits
+well down from its top edge, and the threshold decides how much of the cut is left when
+that line appears:
+
+| `REVEAL_SNAP` | room goes live with its top at | what the reader sees of the eyebrow |
+|---|---|---|
+| neighbour rule (17) | 1,300 px — off screen | nothing: the cut is over |
+| 0.10 | 800 px | the last third to the last tenth of the cut |
+| **0.18** | **700 px** | **all of it**: the reveal begins between one frame and 370 ms before the line appears |
+| 0.25 | 600 px | in three rooms the eyebrow sat visibly blank for up to 150 ms first |
+
+Phones at 375 × 812, re-measured after: unchanged — the eyebrow comes into view with
+85–100% of its cut still to play.
+
+The room scrim (`.screen.live[data-scrim]::before`) rides the same class, so it now fades
+in with the room rather than ahead of it; it has its own 700 ms transition for exactly
+that.
+
+**The knobs:** `REVEAL_SNAP` and `REVEAL_FLOW`, beside `onScroll` in `js/app.js`.
+**This fix is in revision 18 only.** stylos.uk still has the neighbour rule; it changes
+when 18 is deployed there.
+
+---
+
+## 3 · The previews wake when they are pointed at
+
+**Was:** one plate moved at a time — the one in hand (`is-on`, the card the counter and
+the hand dial point at) on the wide row, the one at the middle of the screen (`is-mid`)
+on the stacked one. On arrival the card in hand is card one, so Aphrodisias played and
+the other three recordings never moved unless the arrows were pressed. Hover lifted a
+plate's grating and colour but did not play it, so a pointer resting on Festivals woke
+the picture and left it still: half a gesture.
+
+**Now: the plate under the pointer is the one in hand, for as long as it is there.**
+Pointing at a recording plays it from its first frame at once; the plate that was moving
+rests; when the pointer leaves the row, the card in hand takes over again. One plate
+still moves at a time — the rule from November is kept, and it is the reason the in-hand
+plate gives way rather than playing alongside. Keyboard focus counts as pointing
+(`:focus-visible` only, so a click that opens the case does not also start a preview).
+Touch is ignored: on a touch screen the stacked row's middle-of-the-screen rule already
+does this job, and a tap opens the case.
+
+**How a plate goes back to rest — the part that decides whether this feels fussy.**
+Stopping a video and winding it back to zero is a cut: the picture jumps from wherever
+the loop was to its opening frame. Letting it finish its pass instead leaves up to five
+seconds of motion behind the pointer on every plate it crossed — sweep across the row and
+four plates are still running. Neither was taken. The plate **dissolves back to its
+poster**:
+
+- the plate carries its rest frame twice — as the video's `poster`, and as a still
+  (`.shot-p`) beneath the video, under the same filter;
+- on leaving, the video fades to nothing over **440 ms** while it is still playing, so
+  the motion thins out rather than stopping, and the grating and the desaturation return
+  over the same stretch;
+- only once it is invisible is it paused and wound back to zero, and it is shown again on
+  `seeked`, when it is displaying its first frame — which is the poster, so nothing
+  changes on screen.
+
+The poster is the cut's own frame 0 (`CHANGES.md` §1 of the recordings, below), which is
+what makes the last step invisible. Pointing back at a plate before its 440 ms are up
+cancels the rest and the picture comes back without a restart.
+
+**The numbers.** **440 ms** for the dissolve: long enough to read as easing out rather
+than switching off, and inside the 480 ms the grating takes to return, so the two finish
+together. **160 ms of grace** before a pointer that has left a card counts as having left
+the row: the gap between two cards is crossed in well under that, so moving from one card
+to the next hands over directly instead of waking the in-hand card for a moment in
+between. Neither is visible on its own; both are what keeps a sweep along the row quiet.
+
+**What it respects.** *Pause previews* means pause: with the switch off, nothing plays on
+hover either. Under `prefers-reduced-motion` nothing plays unless the reader has turned
+the previews on, and the dissolve is instant. A plate that is not on screen, or behind
+an open case study, rests at once, without the fade.
+
+**The knobs:** `SHOT_REST` and `HOVER_GRACE` in `js/app.js`, and the `opacity` transition
+on `.shot video, .shot .shot-p` in the stylesheet, which must match `SHOT_REST`.
+
+---
+
+## 4 · The works header holds still
+
+The *Pause previews* key sat in the flow under the works note, so the note's column grew
+by 38 px; the header is bottom-aligned, so *Selected projects* and the heading moved down
+38 px against stylos.uk. Above 900 px the key now hangs below the note out of the flow
+(`position: absolute; top: 100%`), in the space between the header and the row, which is
+150 px at 1440 × 900. Measured: eyebrow at 122, heading at 153 — stylos.uk's numbers.
+Below 900 px it stays in the flow, as before: the header is a single column there, and
+the key is the only stop for the previews on a phone, where `.track-ui` is hidden.
+
+---
+
+## 5 · Where 18 differs from stylos.uk, on purpose
+
+- the four recordings, the previews switch, the case masthead for a recording, and
+  EREN — the recording work;
+- the row in the order asked for on 27 November (3DAph, Festivals, EREN, Portrait
+  painter, the story artist, the school), numbered I–VI in that order;
+- the stacked row's plates are 16:11 rather than 16:10, and the still in hand on the wide
+  row sheds its grating — both agreed on 26 November;
+- the five spellings (§1), and the reveals (§2);
+- it reads nothing from Firestore (`FB_ENABLED = false`).
+
+Everything else — every room, colour, typeface, size, rule and motion — is 17's.
+
+---
+
+## Verified
+
+In headless Chrome driven in real time (a visible document, real wheel and pointer
+input), against stylos.uk in the same browser on the same day:
+
+- **1440 × 900 and 375 × 812:** all thirteen rooms walked, room index following, `dist`
+  finite in every room and within a unit of stylos.uk's, except the phone's works room
+  (984 against 1,044), which is taller; no room overflowing on a desktop; on a phone the same rooms over by the same amounts as stylos.uk (practice +27,
+  practice2 +74, studio +281, method +189, contact +312) except works, +1,821 against
+  +1,315 — six plates at 16:11 against five at 16:10; no console errors, no failed
+  requests, no response over 400.
+- **The copy:** diffed field by field against the live read — equal except the five
+  spellings, the order and numerals, EREN and the media fields.
+- **Every case study opened:** the four recordings at 1024 × 576 centred (Festivals
+  1440 × 549 full-bleed), title beneath, two controls; the two stills as on stylos.uk;
+  the same live links on Aphrodisias and Festivals as stylos.uk; no raw `{token|…}` text
+  anywhere.
+- **The morph** frozen at 280 ms on a recording plate: the plate growing into the
+  masthead, as 17's still does.
+- **The previews:** on arrival card one plays; pointing at card three plays it from 0
+  within 150 ms while card one dissolves (opacity 0.69 at 150 ms) and is paused at 0 by
+  one second; moving to card two hands over directly; leaving the row, card two dissolves
+  and card one plays again. On a phone the card at the middle of the screen plays, one at
+  a time. Under reduced motion nothing plays, on arrival or on hover.
+- **The reveals:** the table in §2, on 18 and on stylos.uk.
+- **The Console:** a work shows *Live site*, *Image*, the four media fields with their
+  suggestion lists, and the resolution line. Apply and Publish were not pressed.
+
+**Not verified:** real hardware, Safari, Firefox; hover on a hybrid laptop with a touch
+screen (pointer events should keep the two apart, and touch is ignored by design).
+
+---
+
+# Appendix — the recording work, 26–27 November
+
+Carried verbatim from `project gallery_tweaks/CHANGES.md`, because the code it explains
+now lives here. Three passages are superseded by the port and should be read with §1
+above: **§6** (`LOCAL_WORK_IMAGES` is gone again — 17's `js/images.js` does that job),
+**§10's last paragraph** (the `link` handler exists here, and the bio uses it), and
+**§12** (this revision is the forward-port it asked for).
+
+## Gallery tweaks — 2026-11-26
 
 Built from `refactoring/production/`, which is untouched beside it. The production files
 stay free of comments, as the refactor's QA contract requires; the reasoning that would
@@ -16,7 +312,7 @@ Nothing else moved: no colour, no typeface, no room, no keyframe, no copy.
 
 ---
 
-## 1 · The recordings, and what they were re-encoded to
+### 1 · The recordings, and what they were re-encoded to
 
 All six arrived as silent, faststart H.264 MP4s, 30 fps, yuv420p, High profile. The
 containers were already right — `moov` before `mdat` in every one, so each starts
@@ -78,7 +374,7 @@ are ever in flight at a time.
 
 ---
 
-## 2 · The row plate
+### 2 · The row plate
 
 **Was:** `<img>` with `object-fit: cover`, a `filter` of `saturate(.5) contrast(1.03)
 brightness(.9)` that cleared on hover, and `.scan` — a one-pixel vertical grating every
@@ -160,7 +456,7 @@ hand.
 
 ---
 
-## 3 · The case masthead
+### 3 · The case masthead
 
 **Was:** `aspect-ratio: 21 / 8`, full-bleed, the image desaturated and dimmed
 (`saturate(.62) brightness(.86)`) until hover or first scroll, a `::after` carrying the
@@ -254,7 +550,7 @@ seconds and loop.
 
 ---
 
-## 4 · The previews switch
+### 4 · The previews switch
 
 A looping video that starts by itself needs a stop, and the row's loops are inside
 `<a>` elements where a nested button would be invalid markup. So there is one control
@@ -276,7 +572,7 @@ it.
 
 ---
 
-## 5 · The back office
+### 5 · The back office
 
 The form is generated from the copy tree, so the five media fields appear in the panel
 because they exist on the document — nothing had to be told about them. What was added
@@ -308,7 +604,7 @@ screenshot and behaves exactly as it did before this revision.
 
 ---
 
-## 6 · Local assets, and the slug that had moved
+### 6 · Local assets, and the slug that had moved
 
 `LOCAL_WORK_VIDEOS` maps a slug to the four local files, and `applyLocalWorkAssets()`
 fills them **only where the document leaves them empty** — unlike `img`, which the same
@@ -327,7 +623,7 @@ two that have moved are `anna-connolly` → `story-artist` and `russian-lyceum` 
 
 ---
 
-## 7 · The Content-Security-Policy
+### 7 · The Content-Security-Policy
 
 `media-src 'self' https://res.cloudinary.com` was added to the meta policy in
 `index.html`. Video has its own fetch directive, and without it a `<video>` falls
@@ -346,7 +642,7 @@ way the old one should have.
 
 ---
 
-## 8 · Verifying it
+### 8 · Verifying it
 
 Serve the folder; do not open it from Finder. The browser pane will not do for any of
 this — a hidden document never fires `requestAnimationFrame`, so the introduction never
@@ -387,7 +683,7 @@ What was checked, at 1440 × 900 and 390 × 844, with no console errors in any p
 
 ---
 
-# Addendum — 2026-11-27 · the 3DAph recording, EREN, the order, and the seed
+## Addendum — 2026-11-27 · the 3DAph recording, EREN, the order, and the seed
 
 **What was asked:** push this build to `github.com/poikiloteros/stylos_tweaks`; add the
 recordings made in the other session, replacing screenshots where there is a recording;
@@ -404,7 +700,7 @@ So nothing was published. Firestore is exactly as it was on 2026-11-26.
 
 ---
 
-## 9 · The switch that makes this build self-contained
+### 9 · The switch that makes this build self-contained
 
 `js/firebase.js` gains one line:
 
@@ -438,7 +734,7 @@ repository is worth having rather than worth apologising for — nothing served 
 **To put it back:** `FB_ENABLED = true`. One word, and the build reads Firestore again —
 at which point the seed below stops governing and the live copy wins.
 
-## 10 · The seed, re-synced — open item A16, closed
+### 10 · The seed, re-synced — open item A16, closed
 
 A16 said the seed had drifted from Firestore again, and it had, further than the note
 suggested. The seed still called three works `sofia-sharomazova`, `anna-connolly` and
@@ -473,7 +769,7 @@ handler and returned the token *as written* — braces, pipes and URL, in the mi
 sentence. The seed's `{b|…}` form was kept instead. The name is bold here and a link on
 stylos.uk. See §12: it is a symptom, not a one-off.
 
-## 11 · The works, and the order
+### 11 · The works, and the order
 
 Six now, in the order asked for:
 
@@ -514,7 +810,7 @@ History, University of Warsaw, led by Dr Mariana Bodnaruk. Nothing in them is in
 back to. If EREN is ever published to Firestore it will need one, because the deployed
 build has no video and would show it veiled.
 
-## 12 · The thing to deal with before any of this ships
+### 12 · The thing to deal with before any of this ships
 
 **This build is two revisions behind the site.** `project gallery_tweaks` was copied
 from `refactoring/production/`, and that folder is not the current line:

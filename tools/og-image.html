@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,100..900&family=Azeret+Mono:wght@400..600&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #092c2a; }
+  #tab { position: fixed; left: 0; top: 0; width: 1200px; height: 630px; display: block; }
+  .word {
+    position: fixed; left: 0; right: 0; top: var(--wy, 470px);
+    display: flex; justify-content: center; gap: .42em; margin-left: .21em;
+    font-family: 'Archivo', sans-serif; font-variation-settings: 'wdth' 112, 'wght' 620;
+    font-size: var(--ws, 58px); line-height: 1; text-transform: uppercase; color: #f1f6e6;
+  }
+  .word .pt { display: inline-block; width: .16em; height: .16em; background: #e8674c; align-self: flex-end; margin-left: -.18em; margin-bottom: .02em; }
+  .sub {
+    position: fixed; left: 0; right: 0; top: var(--sy, 548px); text-align: center;
+    font-family: 'Azeret Mono', monospace; font-size: 15px; letter-spacing: .28em; text-transform: uppercase;
+    color: color-mix(in srgb, #f1f6e6 58%, transparent); margin-left: .28em;
+  }
+</style></head><body>
+<canvas id="tab"></canvas>
+<div class="word" id="word"><span>S</span><span>T</span><span>Y</span><span>L</span><span>O</span><span>S</span></div>
+<div class="sub" id="sub">Web design studio · Oxford</div>
+<script src="../js/geometry.js"></script>
+<script src="../js/figure.js"></script>
+<script>
+  var q = new URLSearchParams(location.search);
+  function num(k, d) { var v = parseFloat(q.get(k)); return isFinite(v) ? v : d; }
+  var K = ENG.KEY[0];
+  K.fill = num('fill', 0.50); K.fillY = num('fillY', 0.56);
+  K.px = num('px', 0); K.py = num('py', -0.12);
+  K.write = num('write', 0.62);
+  K.yaw = num('yaw', K.yaw); K.pit = num('pit', K.pit);
+  document.documentElement.style.setProperty('--wy', num('wy', 470) + 'px');
+  document.documentElement.style.setProperty('--sy', num('sy', 548) + 'px');
+  document.documentElement.style.setProperty('--ws', num('ws', 58) + 'px');
+  if (q.get('pt') === '1') document.getElementById('word').insertAdjacentHTML('beforeend', '<i class="pt"></i>');
+  if (q.get('sub')) document.getElementById('sub').textContent = q.get('sub');
+  FIGURE.init();
+  FIGURE.setTheme(q.get('ink') || 'green');
+  var POSE = num('pose', 0), Q = num('q', 0);
+  var KP = ENG.KEY[POSE];
+  if (POSE !== 0) { KP.fill = num('fill', 0.5); KP.fillY = num('fillY', 0.56); KP.px = num('px', 0); KP.py = num('py', -0.12); if (q.get('yaw')) KP.yaw = num('yaw', KP.yaw); if (q.get('pit')) KP.pit = num('pit', KP.pit); }
+  if (q.get('ink2')) KP.ink = num('ink2', KP.ink);
+  if (q.get('dens')) KP.dens = num('dens', KP.dens);
+  KP.spin = 0;
+  FIGURE.setPose(POSE, Q);
+  FIGURE.setWarm(num('warm', 0.05));
+  window.__done = false;
+  setTimeout(function () { window.__done = true; document.title = 'ready'; }, 1500);
+</script>
+</body></html>
