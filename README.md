@@ -1,19 +1,21 @@
-# Stylos — revision 19 (preview)
+# Stylos — revision 19
 
-**This is a preview build, not the live site.** The live site is
-<https://www.stylos.uk/> and is served from a different repository; nothing here is
-deployed to it.
+**This repository is the live site.** <https://www.stylos.uk/> is served from here —
+GitHub Pages, branch `main`, the root — and the `CNAME` file in the root names
+`www.stylos.uk`; the apex, `stylos.uk`, redirects to it. Until 17 December 2026 the
+domain was served from a different repository, `poikiloteros/stylos`, which still holds
+revision 17 and no longer answers at it. Keep `CNAME` when syncing this folder from
+`refactored-N/`: the sync recipe deletes whatever it does not know, and a repository
+without the file stops serving the domain.
 
-What this build is: revision 17 — byte for byte what stylos.uk serves — with the promo
-recordings carried onto it, the desktop reveals fixed (on stylos.uk they finish before a
-room scrolls into view), the row's previews waking when pointed at, and *Load snapshot*
-in the Console. It is the version meant to replace stylos.uk.
+What this build is: revision 17 with the promo recordings carried onto it, the desktop
+reveals fixed (on 17 they finished before a room scrolled into view), the row's previews
+waking when pointed at, and *Load snapshot* in the Console.
 
 **It runs on its own Firestore collections** — `rooms_19`, `site_19`, `works_19`, in the
-same project stylos.uk uses. stylos.uk reads `rooms`, `site` and `works`, which nothing
-here reads or writes. So the Console here publishes for real: what it writes is what
-stylos.uk will show once this build is deployed there, and the live site does not see it
-until then. While the collections are empty the page runs on the copy in `js/app.js`.
+same project 17 used. 17 read `rooms`, `site` and `works`, which nothing here reads or
+writes. So the Console here publishes for real: what it writes is what stylos.uk shows
+within a second. While the collections are empty the page runs on the copy in `js/app.js`.
 
 The reasoning for every change is in `CHANGES.md`.
 
@@ -25,7 +27,7 @@ This folder is a deployment-ready static website. Serve its root over HTTPS so t
 
 Revision 19 (2026-12-17): revision 18 — 17 with the promo recordings, the desktop reveals fixed, previews on hover — on its own Firestore collections, with *Load snapshot* in the Console and the Aphrodisias cuts starting on their best frame. What changed from `../refactored-18/`, and why, is in `CHANGES.md`; 18's own reasons are in `../refactored-18/CHANGES.md`. This split build is the canonical code line; `stylos_15.html` is frozen as the last single-file revision.
 
-**It reads its own collections:** `rooms_19`, `site_19` and `works_19` in the project stylos.uk uses (`FB_SET` in `js/firebase.js`). Revision 17, on stylos.uk, reads `rooms`, `site` and `works`; nothing in this build reads or writes those. While the set is empty the page runs on the copy in `js/app.js`.
+**It reads its own collections:** `rooms_19`, `site_19` and `works_19` in the project stylos.uk uses (`FB_SET` in `js/firebase.js`). Revision 17, in the old repository, reads `rooms`, `site` and `works`; nothing in this build reads or writes those. While the set is empty the page runs on the copy in `js/app.js`.
 
 ## Structure
 
